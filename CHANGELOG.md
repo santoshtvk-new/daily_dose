@@ -1,3 +1,12 @@
+# v0.5 — Complete seven-world campaign
+
+- Chapter V: Vashitva as voluntary dialogue, Anima duct, Prapti manuscript retrieval, resonance and visual digital-signal labs, evidence choice.
+- Chapter VI: fictional coastal survey, float density calibration, powered reef jump and glide, Garima stabilization, Prapti scan, archaeological evidence lab and stewardship.
+- Chapter VII: materials prerequisites, Anima and Prapti retrieval, Kamavasayitva fabrication, two geometry braces, Mahima support, moment balancing, three-round microgrid and fair emergency plan.
+- Seven shards per final world, seven chakra seals, eight fictional powers, nine Nidhis, campaign finale, chapter revisits and retained prior saves.
+- Separate finale data and lab modules, stage-specific environments, satchels, objectives and sourced journal entries.
+- Tests cover all new chapters including actual input-driven collection of all 21 late-world shards, powers, labs, gates, decisions and transitions.
+
 # v0.4 — The Sun Engine & Forest of Kindness
 
 - Expanded Chapter III with persistent Laghima lens transport, Garima crank, apprentice evidence mission, optics and energy-storage allocation, six shards and Shankha reward.

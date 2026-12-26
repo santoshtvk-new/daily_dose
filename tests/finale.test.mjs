@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {passageMove,lateReady,lateGates,finaleChapters} from '../finale.js';
+import {waveFrequency,floatDensity,bridgeBalance,gridStep} from '../finale-labs.js';
+import {freshCampaign,normalize,earned,canEnter} from '../save.js';
+const c=freshCampaign(),p=c.chapters[4];p.done.mentor=true;
+assert.equal(passageMove(4,p,{x:1110,small:false},1130).x,1120);
+assert.equal(passageMove(4,p,{x:1500,small:true},1520).done,'tunnel');
+assert.equal(passageMove(5,p,{x:1630,glide:true},1645).done,'reef');
+assert(!lateReady(4,'dialogue',p,{x:750,ground:true},3));assert(lateReady(4,'dialogue',p,{x:750,ground:true},6));
+const f=c.chapters[6];f.done.mentor=true;assert(!lateReady(6,'craft',f,{x:1830,ground:true},7));f.done.scrap=f.done.fastener=true;assert(lateReady(6,'craft',f,{x:1830,ground:true},7));
+assert(!lateReady(6,'support',f,{x:2390,ground:true,big:true},2));f.done.craft=true;f.done.geometry=true;assert(lateReady(6,'support',f,{x:2390,ground:true,big:true},2));
+assert.equal(waveFrequency(340,2),170);assert.equal(floatDensity(8,10),.8);assert(bridgeBalance(4,6));assert(!bridgeBalance(6,9));assert(!bridgeBalance(4,3));assert.equal(gridStep(5,0,1),8);assert.equal(gridStep(8,1,1),6);assert.equal(gridStep(6,2,1),1);assert.equal(gridStep(1,2,3),null);
+const old=freshCampaign();old.chapters=old.chapters.slice(0,4);old.chapters.forEach(s=>s.completed=true);old.current=3;const migrated=normalize(old);assert(canEnter(migrated,4));assert(!canEnter(migrated,5));assert.equal(earned(migrated).length,4);assert.equal(migrated.chapters.length,7);
+console.log('PASS: late passages, power prerequisites, materials, formulas, grid storage and v0.4 migration');

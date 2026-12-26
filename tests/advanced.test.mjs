@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {fieldReady,gatePosition,fieldObjective,guideLens} from '../advanced.js';
 import {chapters} from '../chapters.js';
 import {freshCampaign,normalize,complete,canEnter,earned,unlocked} from '../save.js';
-const c=freshCampaign();assert.equal(c.chapters.length,4);
+const c=freshCampaign();assert.equal(c.chapters.length,7);
 let p=c.chapters[2];assert(!fieldReady(2,'lens',p,{x:980,ground:true},3));p.done.mentor=true;
 assert(!fieldReady(2,'lens',p,{x:980,ground:false},3));assert(!fieldReady(2,'lens',p,{x:980,ground:true},4));assert(fieldReady(2,'lens',p,{x:980,ground:true},3));
 assert.equal(gatePosition(2,p.done,1100,1130),1110);p.done.lens=true;assert.equal(gatePosition(2,p.done,1100,1130),1130);

@@ -35,5 +35,5 @@ go(1330);press('e');click('Keep a safe distance and contact the trained wildlife
 go(1800);press('f');assert(saved().done.canopy);
 go(2200);press('e');get('food').value=4;get('shelter').value=2;get('habWater').value=2;click('Test habitat');click('Return to grove');assert(saved().done.habitat);
 go(2670);press('f');assert(saved().done.meadow);
-go(3280);press('e');assert(saved().completed);assert(get('overlay').innerHTML.includes('Makara Nidhi earned'));
+go(3280);press('e');assert(saved().completed);assert(get('overlay').innerHTML.includes('Makara Nidhi earned'));click('Enter Chapter V · The Echoing Library');assert.equal(campaign().current,4);
 console.log('PASS: actual runtime stage III to IV transitions, power delivery, labs, ethics, checkpoints, final reward (shards pre-seeded)');

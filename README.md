@@ -1,5 +1,5 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.3 · Enhanced Chapter I; Chapters II–III retained
+Version 0.5 · The seven-world campaign
 
 ## Run
 Extract this ZIP, open dhruv-game in VS Code, open a terminal and run:
@@ -11,9 +11,11 @@ Open http://localhost:8000/. No dependencies, build, backend, or API key require
 - II: River of Reflection — Svadhisthana; Mahima; Mahapadma.
 - III: The Sun Engine — Manipura; Prapti & Garima; Shankha.
 - IV: Forest of Kindness — Anahata; Ishitva; Makara.
-- V–VII are planned, not playable.
+- V: The Echoing Library — Vishuddha; Vashitva; Kachchhapa.
+- VI: The City Beneath — Ajna; reuse earlier powers; Mukunda & Nanda.
+- VII: The Bridge of Ages — Sahasrara; Kamavasayitva; Nila & Kharva.
 
-Complete all main quests and collect five shards in Chapters I–II and six in Chapters III–IV. Chapter I has six quests, including Laghima wheel transport.
+Complete all main quests and collect five shards in Chapters I–II six in Chapters III–IV and seven in Chapters V–VII. Chapter I has six quests, including Laghima wheel transport.
 After completion enter the next world using the reward modal, sidebar button,
 world map, or portal near the right edge. Revisit unlocked worlds at any time.
 Powers and earned treasures carry across chapters. Stage I adds a persisted wheel position and automatic milestone checkpoints. Each chapter keeps its own
@@ -26,19 +28,28 @@ Meet Acharya Dev, activate Anima, and walk through the tunnel to collect the bra
 Meet Arjun, retrieve the lens with Prapti from the ground, select Laghima and hold Right while just left of the lens to guide it to its cradle. Interact at the cradle while Laghima is active. Use Garima at the crank, help Rohan investigate without blame, align the mirror, and balance the solar energy budget. Restore the beacon after collecting all six shards. Lens delivery position and objective checkpoints persist.
 
 ## Stage IV — Forest of Kindness
-Meet Vanika to unlock Ishitva. Stand near each dry channel and activate F with Ishitva selected. Help Tara seek a trained wildlife caretaker, then allocate habitat tokens across native flowers, shelter and water. Restore the three channels and collect six shards to earn Makara. Chapter V remains planned.
+Meet Vanika to unlock Ishitva. Stand near each dry channel and activate F with Ishitva selected. Help Tara seek a trained wildlife caretaker, then allocate habitat tokens across native flowers, shelter and water. Restore the three channels and collect six shards to earn Makara. Chapter V unlocks on completion.
+
+## Stage V — The Echoing Library
+Unlock Vashitva as voluntary dialogue (F near the caretakers), then use Anima to cross the duct and Prapti to recover the record. Tune the wavelength, reproduce the visual pulse message, and discuss evidence responsibly. Seven shards unlock Kachchhapa.
+
+## Stage VI — The City Beneath
+Trim the survey float using mass and volume, then select Laghima and jump while moving right across the reef. Use Garima to stabilize the frame (F then E), Prapti for the remote scan, and compare archaeological observations. Preserve context rather than taking artifacts. Seven shards earn Mukunda and Nanda.
+
+## Stage VII — The Bridge of Ages
+Recover a beam with Prapti and a fastener with Anima (F then E). Use Kamavasayitva at the fabrication bench only after both materials are collected. Apply right-triangle geometry to two braces, support the span using Mahima (F then E), balance moments and run three microgrid rounds. Choose a fair emergency plan. Seven shards earn Nila and Kharva and complete the campaign. All worlds can be revisited.
 
 ## Controls
 Left/right (A/D), Space/Up/W jump, E interact, F activate selected power,
 Q rest/focus. Choose powers from sidebar. Touch buttons on mobile.
 Mahima must be active when interacting at the broken bridge. Prapti retrieves
 the high lens when near the tower; Garima must be active at the unstable crank.
-Water and optics labs are interactive.
+All labs are interactive. F activates selected powers; E interacts with stations. Q while stationary recovers focus when no power is active.
 
 ## Save
 LocalStorage key dhruv-guardians-v2 (per browser and origin). A v1 save on the
 same origin is automatically migrated with completed Chapter I intact.
-A v0.3 save keeps all completed chapters and rewards; Chapter IV is added automatically.
+A v0.3 save keeps all completed chapters and rewards; Chapter IV is added automatically. A v0.4 save gains the last three worlds without resetting previous progress.
 Run on the same host/port as before to retain local progress. Pause > Save
 backup exports JSON; Pause > Restore backup imports it after confirmation.
 Previous v1 storage is retained as a migration fallback; new saves use v2.
@@ -50,6 +61,9 @@ Previous v1 storage is retained as a migration fallback; new saves use v2.
 - chapters.js — playable world geometry and quest data
 - save.js — campaign state, unlocking, reward and migration logic
 - puzzles.js — water and optics labs
+- finale.js — final chapter geometry, gated passages and power prerequisites
+- finale-labs.js — waves, signals, buoyancy, archaeology, geometry, mechanics and energy simulations
+- advanced.js — field power and lens mechanics
 - spring.js — Stage I inventory, wheel transport and migration rules
 - style.css — responsive styling
 - design.html — updated design document
@@ -57,8 +71,7 @@ Previous v1 storage is retained as a migration fallback; new saves use v2.
 - reference/ — original character brief
 - tests/ — dependency-free Node test scripts
 
-With Node.js installed, run `node tests/progression.test.mjs` and
-`node tests/puzzles.test.mjs` to verify campaign progression and puzzle outcomes.
+With Node.js installed, run `node --test tests/*.test.mjs` to verify campaign progression, runtime inputs, save migrations, puzzles and all late-world shards.
 
 ## Deploy
 Upload the contents of dhruv-game to your static web host's desired folder.

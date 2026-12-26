@@ -1,3 +1,4 @@
+import {lateGates} from './finale.js';
 // Chapter III/IV reusable field objectives, gates and legacy migration.
 export const fieldTasks={
   2:{lens:{x:980,label:'Lens',power:3},mount:{x:1440,label:'Lens cradle',power:1},anchor:{x:1950,label:'Wind crank',power:4}},
@@ -9,7 +10,7 @@ export const gates={
   3:[{x:1060,task:'spring'},{x:1940,task:'canopy'},{x:2480,task:'habitat'},{x:2800,task:'meadow'}]
 };
 export function gatePosition(stage,done,x,next){
- for(const g of gates[stage]??[])if(!done[g.task]&&x<=g.x&&next>g.x)next=g.x;
+ for(const g of gates[stage]??lateGates[stage]??[])if(!done[g.task]&&x<=g.x&&next>g.x)next=g.x;
  return next;
 }
 export function fieldReady(stage,id,progress,player,power){

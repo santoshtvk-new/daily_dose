@@ -13,7 +13,7 @@ export function normalize(raw={}){
 }
 export function canEnter(c,i){return Number.isInteger(i)&&i>=0&&i<chapters.length&&c.chapters.slice(0,i).every(p=>p.completed)}
 export function unlocked(c){return chapters.flatMap((ch,i)=>c.chapters[i].done[ch.mentor]||c.chapters[i].completed?ch.unlock:[])}
-export function earned(c){return chapters.filter((_,i)=>c.chapters[i].completed).map(ch=>ch.reward)}
+export function earned(c){return chapters.filter((_,i)=>c.chapters[i].completed).flatMap(ch=>[ch.reward,...(ch.bonusReward?[ch.bonusReward]:[])])}
 export function totalKindness(c){return c.chapters.reduce((sum,p)=>sum+p.kindness,0)}
 export function complete(c,i){const s=c.chapters[i];if(s.completed||!canEnter(c,i))return false;const ch=chapters[i];if(ch.quests.slice(0,-1).some(([id])=>!s.done[id])||s.shards.length<ch.gems.length)return false;s.done[ch.quests.at(-1)[0]]=true;s.completed=true;s.kindness+=2;return true}
 export function load(storage){try{let v=storage.getItem(KEY);if(v)return normalize(JSON.parse(v));v=storage.getItem(LEGACY);if(v)return normalize(JSON.parse(v))}catch{}return freshCampaign()}

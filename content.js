@@ -7,8 +7,8 @@ export const powers=[
 ["Prapti","Reach","Retrieve distant objects and deliver supplies.",2],
 ["Garima","Anchor","Resist moving platforms and balance machinery.",2],
 ["Ishitva","Element stewardship","Restore dry channels with fictional water-guiding power. Stand near a channel and press F.",3],
-["Vashitva","Empathy","Calm conflicts through listening and voluntary cooperation; no mind control.",4],
-["Kamavasayitva","Manifest","Create a limited helpful tool from collected resources.",6]];
+["Vashitva","Empathy","Invite a voluntary conversation with F near the caretakers; no mind control.",4],
+["Kamavasayitva","Manifest","Fabricate a helpful tool at the bench using recovered materials; no resources appear from nothing.",6]];
 export const worlds=[
 ["The Forgotten Spring","Gurukul Valley","Root · Anima, Laghima","Water, density, community repair"],
 ["River of Reflection","Living wetlands","Sacral · Mahima","Water cycles, habitats, creative engineering"],
@@ -40,3 +40,14 @@ journal.push(
 {title:"Anahata and compassion",type:"Tradition / fiction",body:"Anahata is associated with the heart in the familiar chakra tradition. Dhruv's water-guiding Ishitva is invented gameplay, not a claim that people can control natural elements with thought."},
 {title:"Biodiversity and habitat",type:"Established science",body:"A healthy habitat provides suitable food, water, shelter and space. Native plant diversity can support pollinators; the actual needs depend on local ecosystems."},
 {title:"Respect for life",type:"Ethical reflection",body:"Many Indian traditions value non-harm (ahimsa). Dhruv applies this idea by protecting habitats and seeking trained help for injured wildlife, rather than trying to control animals."});
+
+journal.push(
+{title:"Vedic oral tradition and communication",type:"Cultural heritage / modern analogy",body:"Vedic recitation preserves texts using carefully taught pronunciation, tonal accents and speech combinations. The library’s visual bit-code puzzle is a modern analogy about preserving information accurately, not a claim that ancient recitation was digital technology.",url:"https://ich.unesco.org/en/RL/tradition-of-vedic-chanting-00062",source:"UNESCO · Tradition of Vedic chanting"},
+{title:"Sound waves and resonance",type:"Established science",body:"Frequency counts cycles per second, wavelength is the distance between successive peaks, and wave speed equals frequency times wavelength. An instrument resonates more strongly near its natural frequencies. A traditional mantra has cultural and spiritual meaning; game resonance does not establish any medical or supernatural effect."},
+{title:"Vashitva and listening",type:"Tradition / fictional adaptation",body:"Vashitva is described as an extraordinary attainment in some traditions. This adventure reinterprets it as careful listening and freely chosen cooperation. Consent matters; Dhruv cannot control another person's thoughts."},
+{title:"Dwarka and evidence",type:"Epic inspiration / scientific method",body:"Dwarka has significance in traditions about Krishna. The City Beneath depicts an invented survey, not a reconstruction of an identified site. Archaeologists distinguish observed context, dating estimates and interpretations. A resemblance to a story is not sufficient evidence of historical identity."},
+{title:"Float design and marine surveys",type:"Established science",body:"Average density determines whether a simple object sinks or floats. Survey equipment also requires stability and appropriate design. Laghima and Prapti are fictional; real marine research uses trained teams, sensors and remotely operated systems."},
+{title:"Śulba Sūtras and geometry",type:"History of mathematics / science",body:"Ancient Indian Śulba Sūtras give geometric procedures connected with ritual altar construction, including right-triangle relationships. The final bridge’s brace puzzle applies a mathematical relationship to a fictional modern repair, not a claim of ancient modern bridge technology.",url:"https://mathshistory.st-andrews.ac.uk/HistTopics/Indian_sulbasutras/",source:"MacTutor · Indian Sulbasutras"},
+{title:"Moments, balance and bridges",type:"Established science",body:"A turning moment is force multiplied by perpendicular distance from the pivot. A balanced beam has equal opposing moments. Actual structural design accounts for many additional forces, materials, loads and safety requirements."},
+{title:"Energy storage, fairness and sustainability",type:"Established science / ethical reflection",body:"Electrical systems must match available supply and demand. Storage shifts energy from times of surplus to times of need. The final grid puzzle illustrates planning across time, avoiding waste, and prioritizing essential services."},
+{title:"Kamavasayitva and responsible invention",type:"Tradition / fiction",body:"This game uses the final Siddhi to transform two recovered materials into a tool. The supernatural ability is fiction; real fabrication requires materials, energy, tools and skill."});
