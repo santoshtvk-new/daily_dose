@@ -7,7 +7,7 @@ export function freshCampaign(){return {version:2,current:0,chapters:chapters.ma
 export function normalize(raw={}){
  const c=freshCampaign();
  if(raw.version===1){c.chapters[0]={...freshChapter(),...raw,done:{...raw.done},shards:Array.isArray(raw.shards)?raw.shards:[]};delete c.chapters[0].version;delete c.chapters[0].unlocked;normalizeSpring(c.chapters[0],true);return c}
- if(raw.version!==2)return c;
+ if(raw.version!==2)return c; c.guardian=raw.guardian===true;
  c.chapters=c.chapters.map((d,i)=>{const a=raw.chapters?.[i];if(!a||typeof a!=='object')return d;return {...d,...a,x:Math.min(chapters[i].length-45,Math.max(45,Number(a.x)||100)),energy:Math.max(0,Math.min(100,Number(a.energy)||0)),kindness:Math.max(0,Number(a.kindness)||0),done:a.done&&typeof a.done==='object'?a.done:{},shards:[...new Set((Array.isArray(a.shards)?a.shards:[]).filter(v=>Number.isInteger(v)&&v>=0&&v<chapters[i].gems.length))],completed:!!a.completed}});
  normalizeSpring(c.chapters[0],!raw.chapters?.[0]?.springVersion);c.chapters.forEach((p,i)=>normalizeAdvanced(p,i,chapters[i]));c.current=Number.isInteger(raw.current)&&canEnter(c,raw.current)?raw.current:0;return c;
 }

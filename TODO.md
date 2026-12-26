@@ -1,7 +1,7 @@
 # DHRUV — The VedicHero | Development roadmap & production TODO
 
 **Baseline:** v0.5, seven playable worlds, eight fictional Siddhis, nine Nidhis, original character art, interactive science labs, local saves, eight automated test suites.  
-**Status** v0.7 playable. Eleven automated test files. Device QA remains open.
+**Status** v0.8 field missions released for testing. User sessions and physical device validation remain open.
 **Release strategy:** five independently playable increments from v0.6 to v1.0. Dates are intentionally not promised; estimate after each MVP's discovery and device tests.
 
 ## North star
@@ -92,26 +92,28 @@ Supplement to the storyboard · Six supplied poses share an atlas with 300 × 40
 ## MVP 3 — v0.8: Deeper gameplay, science and exploration
 
 ### M3-A: Design and content validation
-- [ ] GAME-01 Create per-world encounters with a recognizable teaching goal, required vs optional objectives, one primary skill challenge, science concept, ethical decision, recovery checkpoint and reward.
+- [x] GAME-01 Create per-world encounters with a recognizable teaching goal, required vs optional objectives, one primary skill challenge, science concept, ethical decision, recovery checkpoint and reward.
 - [ ] GAME-02 Design reusable mechanics: moving platforms, soft hazards, timed but forgiving gates, carry/push objects, pressure switches, multi-step machines and secret routes. Failure returns to safe checkpoints, not lost progress.
-- [ ] GAME-03 Design story arcs for recurring NPCs, side quests and optional journal discoveries. Reward kindness through consequential cooperative actions rather than simplistic moral quizzes.
+- [x] GAME-03 Design story arcs for recurring NPCs, side quests and optional journal discoveries. Reward kindness through consequential cooperative actions rather than simplistic moral quizzes.
 - [ ] EDU-01 Map every science lab to predict → manipulate → observe → explain. Validate units/constraints, randomized parameters and valid solutions; cite reputable educational/cultural references and identify model limitations.
 
 ### M3-B: Build and balance
-- [ ] GAME-04 Stage I: deepen wheel transport with a cooperative repair sequence, secret Anima mechanism and water-flow visualization; preserve corrected gate ordering and save behavior.
-- [ ] GAME-05 Stage II: Mahima bridge support under changing loads, water routing and ecological trade-offs; Stage III: Prapti/Laghima/Garima sequence, optics paths and energy allocation.
+- [x] GAME-04 Stage I: deepen wheel transport with a cooperative repair sequence, secret Anima mechanism and water-flow visualization; preserve corrected gate ordering and save behavior.
+- [x] GAME-05 Stage II: Mahima bridge support under changing loads, water routing and ecological trade-offs; Stage III: Prapti/Laghima/Garima sequence, optics paths and energy allocation.
 - [ ] GAME-06 Stage IV: Ishitva channels with a simple ecosystem feedback loop; Stage V: resonance, signal encoding with variable patterns, collaborative dialogue.
 - [ ] GAME-07 Stage VI: currents, safe glide paths, survey evidence and context; Stage VII: multi-power crafting, measurement, loads and changing microgrid demand.
-- [ ] GAME-08 Add at least one optional meaningful side quest or hidden science puzzle per world. Allow replay after completion without duplicating Nidhi, kindness or one-time rewards.
-- [ ] EDU-02 Create replayable lab variants with generated but solvable parameters, explanation after failure, optional challenge and mastery tracking. No hidden math prerequisites for younger players.
-- [ ] EDU-03 Implement Explorer and Guardian (optional advanced) modes: adjust hints/timing/complexity, never require grind or gate core cultural content.
-- [ ] GAME-09 Add mini-map, checkpoint markers, objective history and helpful hint escalation; optional practice chamber for each power.
+- [x] GAME-08 Add at least one optional meaningful side quest or hidden science puzzle per world. Allow replay after completion without duplicating Nidhi, kindness or one-time rewards.
+- [x] EDU-02 Create replayable lab variants with generated but solvable parameters, explanation after failure, optional challenge and mastery tracking. No hidden math prerequisites for younger players.
+- [x] EDU-03 Implement Explorer and Guardian (optional advanced) modes: adjust hints/timing/complexity, never require grind or gate core cultural content.
+- [x] GAME-09 Add mini-map, checkpoint markers, objective history and helpful hint escalation; optional practice chamber for each power.
+
+Balance notes · Field missions are optional so existing saves never lose access. Explorer gets a starter hint. Guardian asks for a second solution and narrows the raft timing window. Each miss widens the safe zone and the gate saves the midpoint for the current attempt. Mastery is tracked per chapter and mode, kindness once per chapter. Remaining work includes deeper NPC consequences, world-specific platform physics, a complete pass on older lab references, and end-to-end play with every shard in both modes.
 
 ### M3-C: Acceptance
 - [ ] QA-08 Run full seven-world campaigns in both modes; test missing prerequisites, order independence where appropriate, repeated missions, recoveries, pause/resume and all shard routes.
-- [ ] QA-09 Validate puzzle generators across many seeds (solution exists, no impossible state), practical controls and source notes.
+- [x] QA-09 Validate puzzle generators across many seeds (solution exists, no impossible state), practical controls and source notes.
 - [ ] QA-10 Conduct small consent-based usability sessions where available; review comprehension, frustration, optional exploration and whether children can distinguish tradition from established science.
-- [ ] REL-08 Release v0.8 after test run and documented balancing decisions.
+- [x] REL-08 Release v0.8 after test run and documented balancing decisions.
 
 ## MVP 4 — v0.9: Rewards, storage, accessibility and language
 

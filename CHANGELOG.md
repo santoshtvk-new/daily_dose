@@ -1,3 +1,9 @@
+# v0.8 — Field trail
+
+- Seven optional field investigations with adjustable experiments, escalating hints, two modes, one-time kindness and saved seals. Added a chapter trail, mission history, practice scenarios, cooperative repair and a checkpoint raft trial.
+- Moved hero, score, artwork and design URLs to the module directory. Added a fallback pose, cape accent and shadow. Added Flask export instructions.
+- Existing saves default to Explorer. The core quest gates and Nidhi rewards are unchanged.
+
 # v0.7.1 — Pose cleanup
 
 - Removed model sheet labels and neighboring artwork from gameplay and story frames. Restored clearance above the jumping pose. Distinguished the game pause control from scene pause.

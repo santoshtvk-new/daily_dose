@@ -21,7 +21,7 @@ export function padKeys(p,d){
 const padMap=['ArrowLeft','ArrowRight',' ','e','f','q','powers','prev','next','pause','map','up','down','journal']
 const defaults={dead:0.28,left:false,stick:false,quiet:false,bindings:{}}
 const names={'ArrowLeft':'Left','ArrowRight':'Right',' ':'Jump',e:'Interact',f:'Power',q:'Focus',powers:'Choose power',next:'Next power',prev:'Previous power',map:'Map',journal:'Journal',pause:'Pause'}
-const base={ArrowLeft:'ArrowLeft',a:'ArrowLeft',ArrowRight:'ArrowRight',d:'ArrowRight',' ':' ',ArrowUp:' ',w:' ',e:'e',f:'f',q:'q',r:'powers',']':'next','[':'prev',m:'map',j:'journal',Escape:'pause'}
+const base={ArrowLeft:'ArrowLeft',a:'ArrowLeft',ArrowRight:'ArrowRight',d:'ArrowRight',' ':' ',ArrowUp:' ',w:' ',e:'e',f:'f',q:'q',r:'powers',']':'next','[':'prev',m:'map',t:'trail',j:'journal',Escape:'pause'}
 export function setup({wheel=()=>null,keys,pressed,modal,command,save,$,show,close}){
  const state=actions(keys,pressed),prefs={...defaults}
  try{Object.assign(prefs,JSON.parse(localStorage.getItem('dhruv-input-v1')||'{}'))}catch{}
@@ -37,7 +37,7 @@ export function setup({wheel=()=>null,keys,pressed,modal,command,save,$,show,clo
  apply()
  function fire(src,k){
   if(!k)return
-  if(['pause','map','journal','powers','next','prev'].includes(k))command(k)
+  if(['pause','map','trail','journal','powers','next','prev'].includes(k))command(k)
   else state.down(src,k)
  }
  const norm=k=>k.length===1?k.toLowerCase():k
@@ -105,7 +105,7 @@ export function setup({wheel=()=>null,keys,pressed,modal,command,save,$,show,clo
  }
  function settings(){
   bind=''
-  show('Controls','INPUT & DISPLAY','<p>Move with arrows or A/D. Jump with Space. E interacts, F activates and Q restores focus. R opens the Siddhi wheel. Use arrows then Enter, or numbers 1–8. Esc cancels, [ ] cycle, M map, J journal.</p><p>Gamepad · D-pad or stick moves. South jumps or confirms, west interacts, east activates or closes, north opens the wheel. Aim with the left stick and confirm with south. Shoulders cycle, RT focuses, LT opens the journal. Start pauses, View opens the map. In dialogs use up/down and left/right for sliders.</p><label>Stick dead zone <input type="range" id="dead" min="10" max="70" value="'+Math.round(prefs.dead*100)+'"></label><div class="choices" id="settingsList"></div><p id="binding" role="status">Add a keyboard shortcut by selecting an action.</p><div id="bindList"></div>',[['Done',close],['Reset controls',()=>{Object.assign(prefs,defaults);apply();settings()}]])
+  show('Controls','INPUT & DISPLAY','<p>Move with arrows or A/D. Jump with Space. E interacts, F activates and Q restores focus. R opens the Siddhi wheel. Use arrows then Enter, or numbers 1–8. Esc cancels, [ ] cycle, M map, T trail, J journal.</p><p>Gamepad · D-pad or stick moves. South jumps or confirms, west interacts, east activates or closes, north opens the wheel. Aim with the left stick and confirm with south. Shoulders cycle, RT focuses, LT opens the journal. Start pauses, View opens the map. In dialogs use up/down and left/right for sliders.</p><label>Stick dead zone <input type="range" id="dead" min="10" max="70" value="'+Math.round(prefs.dead*100)+'"></label><div class="choices" id="settingsList"></div><p id="binding" role="status">Add a keyboard shortcut by selecting an action.</p><div id="bindList"></div>',[['Done',close],['Reset controls',()=>{Object.assign(prefs,defaults);apply();settings()}]])
   $('dead').oninput=()=>{prefs.dead=+$('dead').value/100;apply()}
   function button(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(id).append(b)}
   for(const [id,label] of [['left','Left-handed layout'],['stick','Touch joystick'],['quiet','Reduced motion']])button('settingsList',label+(prefs[id]?' · On':' · Off'),()=>{prefs[id]=!prefs[id];apply();settings()})

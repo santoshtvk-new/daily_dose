@@ -123,3 +123,18 @@ button.primary,.moves [data-key=" "]{background:linear-gradient(120deg,#ffe6a0,#
 .film.still *,.film.still:after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#distance,.meter i,.film{transition:none}}
 .film.static *,.film.static:after{animation:none}.film.static{transition:none}
+#trailBtn{border-color:#51b5b7;color:#97f9e1}
+.trail{position:relative;margin:30px 12px 38px;height:5px;border-radius:8px;background:linear-gradient(90deg,#38b8af,#9877c2)}
+.trail span{position:absolute;transform:translate(-50%,-50%);font-size:20px;color:#ddfcff}
+.trail span:nth-last-child(2){color:gold;top:-14px}
+.trail span:last-child{color:#84ffe3;top:21px}
+.field{text-align:center;padding:12px;border:1px solid #44627b;border-radius:18px;background:#081e30}
+.field svg{display:block;margin:6px auto;width:min(100%,350px)}
+.field input{display:block;width:100%;accent-color:#61e1e3}
+#bits{display:flex;justify-content:center;gap:4px}
+#bits button{padding:4px;min-width:32px;flex:1}
+#reading{font-weight:bold;color:#97f9e1}
+#help{color:#ffd588}
+.heroquote img,.intro img{filter:drop-shadow(0 5px 7px #020d1a88)}
+#riverTrial{display:block;width:100%;height:auto;aspect-ratio:600/194;border-radius:14px}
+#trialStatus{color:#96f8d6}

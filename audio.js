@@ -1,3 +1,4 @@
+import {art} from "./assets.js"
 // Optional local mix. No audio is created until the player opts in.
 export function mixer($,show,close){
  let music,context
@@ -19,7 +20,7 @@ export function mixer($,show,close){
  function menu(){
   show('Sound','ORIGINAL SCORE · DAWN',Object.keys(levels).map(k=>'<p><label>'+k+' <input type="range" min="0" max="100" id="'+k+'" value="'+levels[k]+'"></label></p>').join('')+'<p role="status" id="audioStatus">Sound starts off each visit.</p>',[['Enable sound',()=>{
    try{
-    music??=new Audio('assets/dawn.mp3');music.loop=true;apply()
+    music??=new Audio(art('dawn.mp3'));music.loop=true;apply()
     music.play().catch(()=>{if($('audioStatus'))$('audioStatus').textContent='Music unavailable. You can still play.'})
     context??=new AudioContext();context.resume();$('audioStatus').textContent='Sound enabled'
    }catch{$('audioStatus').textContent='Audio support limited on this device.'}

@@ -1,5 +1,10 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.7.1 · The seven-world campaign
+Version 0.8 · The seven-world campaign
+
+## Field trail
+Press T or select Trail. Find the star marker, equip the indicated power and interact. In Chapter I, stay tiny after collecting the brass gear and press E inside the aqueduct. Guardian adds a second challenge and reduces hints. Both modes share one kindness reward per world. Use Trail for practice, the raft challenge and field notes.
+
+See [FLASK.md](FLASK.md) for the static export script and nested URL setup.
 
 ## Development roadmap
 See [TODO.md](TODO.md) for milestone status and outstanding device validation.
