@@ -1,6 +1,9 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
 Version 0.5 · The seven-world campaign
 
+## Development roadmap
+The next five MVPs (v0.6–v1.0) are planned in [TODO.md](TODO.md), including input, visual production, gameplay, save/rewards, localization, optional Flask architecture and a cinematic storyboard. These are pending tasks, not released features.
+
 ## Run
 Extract this ZIP, open dhruv-game in VS Code, open a terminal and run:
 `python -m http.server 8000` (Windows: `py -m http.server 8000` also works).
