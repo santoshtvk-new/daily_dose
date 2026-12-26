@@ -1,3 +1,13 @@
+# v0.7 — The seven seals
+
+- Added optional 32-second prologue, seven 6.5-second chapter cards and finale with transcripts, replay and reduced motion. Added original music, separate effects and mute.
+- Replaced startup model sheet processing with one compressed atlas. Added landing, cast and recovery states, chapter atmosphere and NPC gestures. Paused scenes skip redundant world rendering.
+- Added scene tests and Chapter I replay coverage. Campaign storage unchanged.
+
+# v0.6.1 — Siddhi wheel
+
+- R, Wheel and controller north now open a paused eight-slot selector. Added pointer, keyboard, touch, stick and D-pad controls with locked chapter hints. Escape or controller east cancels.
+
 # v0.6 — Responsive controls and traversal
 
 - Unified multi-touch, keyboard and standard gamepad input. Added control preferences, pause on backgrounding and controller loss, fullscreen and collapsible quests.

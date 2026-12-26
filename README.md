@@ -1,8 +1,13 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.6 · The seven-world campaign
+Version 0.7 · The seven-world campaign
 
 ## Development roadmap
-The next five MVPs (v0.6–v1.0) are planned in [TODO.md](TODO.md), including input, visual production, gameplay, save/rewards, localization, optional Flask architecture and a cinematic storyboard. MVP 1 is in device testing. Remaining work is tracked by checkbox.
+See [TODO.md](TODO.md) for milestone status and outstanding device validation.
+
+## Story and sound
+Select Watch opening or use Story to replay unlocked chapters. Auto previews are optional per session. Reduced motion switches to manual cards. Sound starts muted. Enable music and effects in Sound and adjust them independently. Returning from a hidden tab requires enabling sound again. The pause menu also offers Story and Sound.
+
+The original score Dawn was generated for this game using Sound. Effects are local synthesized cues. Run `node scripts/atlas.mjs` with ImageMagick to rebuild the WebP pose atlas from the original sheets.
 
 ## Run
 Extract this ZIP, open dhruv-game in VS Code, open a terminal and run:
@@ -45,7 +50,8 @@ Recover a beam with Prapti and a fastener with Anima (F then E). Use Kamavasayit
 ## Controls
 Left/right (A/D), Space/Up/W jump, E interact, F activate selected power,
 Q rest/focus. Choose powers from sidebar. Touch buttons on mobile.
-R opens powers, brackets cycle, M opens the map and J the journal. Controls saves additional letter shortcuts, reduced motion, left-handed layout, a touch stick and controller dead zone locally. On a standard gamepad press a button to connect. A jumps or confirms, X interacts, B activates or closes, Y selects, shoulders cycle, RT focuses, LT opens the journal, View opens the map and Start pauses. Browser and hardware support vary.
+R opens the Siddhi wheel, brackets cycle, M opens the map and J the journal. Controls saves additional letter shortcuts, reduced motion, left-handed layout, a touch stick and controller dead zone locally. On a standard gamepad press a button to connect. A jumps or confirms, X interacts, B activates or closes, Y selects, shoulders cycle, RT focuses, LT opens the journal, View opens the map and Start pauses. Browser and hardware support vary.
+In the wheel, use arrows or scroll then Enter, click or tap a slot, or press 1–8 clockwise from the top. Gamepad Y opens, left stick aims, D-pad steps, A confirms and B cancels. Escape or R cancels on keyboard. Equip first, then activate with F, Power or controller B.
 Mahima must be active when interacting at the broken bridge. Prapti retrieves
 the high lens when near the tower; Garima must be active at the unstable crank.
 All labs are interactive. F activates selected powers; E interacts with stations. Q while stationary recovers focus when no power is active.

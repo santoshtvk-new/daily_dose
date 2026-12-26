@@ -1,3 +1,4 @@
+import {sector} from './wheel.js'
 // Each physical source owns its hold until it releases.
 export function actions(keys,pressed){
  const owners=new Map()
@@ -21,7 +22,7 @@ const padMap=['ArrowLeft','ArrowRight',' ','e','f','q','powers','prev','next','p
 const defaults={dead:0.28,left:false,stick:false,quiet:false,bindings:{}}
 const names={'ArrowLeft':'Left','ArrowRight':'Right',' ':'Jump',e:'Interact',f:'Power',q:'Focus',powers:'Choose power',next:'Next power',prev:'Previous power',map:'Map',journal:'Journal',pause:'Pause'}
 const base={ArrowLeft:'ArrowLeft',a:'ArrowLeft',ArrowRight:'ArrowRight',d:'ArrowRight',' ':' ',ArrowUp:' ',w:' ',e:'e',f:'f',q:'q',r:'powers',']':'next','[':'prev',m:'map',j:'journal',Escape:'pause'}
-export function setup({keys,pressed,modal,command,save,$,show,close}){
+export function setup({wheel=()=>null,keys,pressed,modal,command,save,$,show,close}){
  const state=actions(keys,pressed),prefs={...defaults}
  try{Object.assign(prefs,JSON.parse(localStorage.getItem('dhruv-input-v1')||'{}'))}catch{}
  let previous=[],connected=false,bind='',stickId=null
@@ -50,6 +51,11 @@ export function setup({keys,pressed,modal,command,save,$,show,close}){
     prefs.bindings={...prefs.bindings,[key]:bind};apply()
    }
    bind='';settings();return
+  }
+  if(wheel()&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+   if(e.target?.tagName==='BUTTON'&&['Enter',' '].includes(key))return
+   if(e.repeat||wheel().key(prefs.bindings[key]==="powers"?"powers":key))e.preventDefault()
+   return
   }
   if(modal()){if(key==='Escape')close();return}
   if(e.ctrlKey||e.metaKey||e.altKey)return
@@ -85,12 +91,21 @@ export function setup({keys,pressed,modal,command,save,$,show,close}){
   if(!pad){if(connected){clear();previous=[];connected=false;$('device').textContent='Controller disconnected';if(!modal())command('pause')}return}
   if(!connected){connected=true;$('device').textContent='Gamepad · A jump · X talk · B power · Y choose'}
   const now=padKeys(pad,prefs.dead)
+  const dial=wheel()
+  if(dial){
+   const i=sector(pad.axes[0]||0,pad.axes[1]||0,prefs.dead)
+   if(i>=0)dial.preview(i)
+   const edge=now.findIndex((v,j)=>v&&!previous[j]&&(![0,1,11,12].includes(j)||i<0))
+   if(edge>=0)dial.key(padMap[edge])
+   previous=now
+   return
+  }
   now.forEach((v,i)=>{const src='g'+i,k=padMap[i];if(!v)state.up(src);else if(!previous[i]){if(modal())navigate(k);else if(k!=='up'&&k!=='down')fire(src,k)}})
   previous=now
  }
  function settings(){
   bind=''
-  show('Controls','INPUT & DISPLAY','<p>Move with arrows or A/D. Jump with Space. E interacts, F activates and Q restores focus. R opens powers, [ ] cycle, M map, J journal.</p><p>Gamepad · D-pad or stick moves. South jumps or confirms, west interacts, east activates or closes, north selects powers. Shoulders cycle, RT focuses, LT opens the journal. Start pauses, View opens the map. In dialogs use up/down and left/right for sliders.</p><label>Stick dead zone <input type="range" id="dead" min="10" max="70" value="'+Math.round(prefs.dead*100)+'"></label><div class="choices" id="settingsList"></div><p id="binding" role="status">Add a keyboard shortcut by selecting an action.</p><div id="bindList"></div>',[['Done',close],['Reset controls',()=>{Object.assign(prefs,defaults);apply();settings()}]])
+  show('Controls','INPUT & DISPLAY','<p>Move with arrows or A/D. Jump with Space. E interacts, F activates and Q restores focus. R opens the Siddhi wheel. Use arrows then Enter, or numbers 1–8. Esc cancels, [ ] cycle, M map, J journal.</p><p>Gamepad · D-pad or stick moves. South jumps or confirms, west interacts, east activates or closes, north opens the wheel. Aim with the left stick and confirm with south. Shoulders cycle, RT focuses, LT opens the journal. Start pauses, View opens the map. In dialogs use up/down and left/right for sliders.</p><label>Stick dead zone <input type="range" id="dead" min="10" max="70" value="'+Math.round(prefs.dead*100)+'"></label><div class="choices" id="settingsList"></div><p id="binding" role="status">Add a keyboard shortcut by selecting an action.</p><div id="bindList"></div>',[['Done',close],['Reset controls',()=>{Object.assign(prefs,defaults);apply();settings()}]])
   $('dead').oninput=()=>{prefs.dead=+$('dead').value/100;apply()}
   function button(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(id).append(b)}
   for(const [id,label] of [['left','Left-handed layout'],['stick','Touch joystick'],['quiet','Reduced motion']])button('settingsList',label+(prefs[id]?' · On':' · Off'),()=>{prefs[id]=!prefs[id];apply();settings()})

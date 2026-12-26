@@ -64,3 +64,62 @@ button.primary,.moves [data-key=" "]{background:linear-gradient(120deg,#ffe6a0,#
  .controlbar{padding:4px 8px}.keys,#device{display:none}.touch{width:100%}
  .overlay.open{position:fixed;inset:0;z-index:99}.modal .actions{position:static}
 }
+.overlay.open:has(.dial){position:fixed;inset:0;z-index:120;background:#030e20c9;padding:6px}
+.modal:has(.dial){text-align:center;width:fit-content;padding:12px 20px;border-radius:24px;background:radial-gradient(ellipse at center,#183956,#091529 72%)}
+.modal:has(.dial) h2{font-size:19px;margin:2px 0 8px}
+.modal:has(.dial) .actions{position:static;justify-content:center;padding:0;background:none;margin:6px 0 0}
+.dial{position:relative;width:clamp(250px,min(84vw,65dvh),458px);aspect-ratio:1;container-type:inline-size;margin:auto}
+.ring{position:absolute;inset:0;border-radius:50%;outline:none;border:1px solid #ebc88485;background:repeating-conic-gradient(from 22.5deg,#efc4755c 0 .45deg,transparent .45deg 45deg),radial-gradient(circle,#07162a 35%,#b48f59 35.5%,#263851 36%,#112235 66%,#e6c27b 66.5%,transparent 67%)}
+.ring button.rune{position:absolute;transform:translate(-50%,-50%);display:grid;place-content:center;gap:1px;width:22%;height:22%;min-width:0;min-height:0;border-radius:50%;padding:0;font-size:0;border:1px solid var(--tone);color:var(--tone);background:#102438;opacity:1;touch-action:manipulation}
+.rune:before{content:attr(data-icon);font: bold 6cqw/1 system-ui}
+.rune:after{content:attr(data-label);font:bold max(10px,2.8cqw)/1.2 system-ui}
+.ring .rune:disabled{color:#acb7ca;border-color:#506480;background:#112035}
+.ring .rune.equipped{outline:2px solid #ffe49d;outline-offset:2px}
+.ring .rune.aimed{box-shadow:0 0 5cqw var(--tone);background:var(--tone);color:#091729}
+#hub{position:absolute;inset:26%;border-radius:50%;background:#0b192c;display:grid;align-content:center;gap:4px;font-size:4.7cqw;pointer-events:none}
+#hub small{color:#fff1d7;font-size:max(11px,3.5cqw)}
+.wheelHelp{font-size:13px;line-height:1.4;margin-top:8px;color:#d1e5fb}
+@media(max-height:520px) and (min-width:550px){
+.modal:has(.dial){display:grid;grid-template-columns:1fr 180px;align-items:center;padding:6px}
+.dial{grid-area:1/1/6/2;width:min(86dvh,55vw)}
+}
+#wheelDesc{font-size:13px;line-height:1.35;max-width:min(80vw,395px);margin:8px auto 0;color:#ffe9bc}
+/* Chapter lighting and the opt-in story theatre */
+.chapter{border-left:3px solid var(--seal,#f0b66b)}
+#distance,.meter i{transition:width .25s}
+#stories{color:#ffe2a4;border-color:#ae884f}
+.overlay.open:has(.film){position:fixed;inset:0;z-index:130;padding:10px}
+.modal:has(.film){text-align:center;background:#071527;padding:16px;max-height:94dvh}
+.modal:has(.film) .actions{justify-content:center}
+.film{height:clamp(135px,37dvh,310px);position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:radial-gradient(ellipse at 34% 75%,var(--light),transparent 60%),linear-gradient(#081327,#173350);transition:background .5s}
+.film:before,.film:after{content:"";position:absolute;inset:42% -10% 0;background:#0d263ebf;clip-path:polygon(0 65%,17% 21%,26% 54%,48% 3%,67% 67%,81% 15%,100% 60%,100% 100%,0 100%)}
+.film:after{inset:61% -15% 0;background:#061025;transform:scaleX(-1)}
+.film #actor{position:absolute;height:85%;width:auto;top:8%;left:14%;z-index:2;filter:drop-shadow(0 2px 8px #06152680)}
+.sigil,.halo{position:absolute;right:10%;top:15%;height:60%;aspect-ratio:1;display:grid;place-items:center;z-index:1}
+.sigil{font:clamp(42px,10dvh,86px) Georgia;color:#ffefbd;text-shadow:0 0 16px var(--light)}
+.halo{border:2px dotted var(--light);border-radius:50%;box-shadow:inset 0 0 18px var(--light)}
+.halo:before,.halo:after{position:absolute;content:"";inset:15%;border:1px solid #ffe0989e;transform:rotate(45deg)}
+.halo:after{transform:none}
+.seals{position:absolute;bottom:7%;right:7%;display:flex;gap:8px;z-index:3}
+.seals i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 9px #fff5}
+#caption{margin:12px 0;min-height:4.4em;line-height:1.4}
+#caption b{color:#ffe3a3;font-size:1.1em}
+#timeline{width:94%;height:6px;accent-color:gold}
+@keyframes drift{to{transform:translateX(5%)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes revealSeal{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:no-preference){
+ .film .halo{animation:orbit 20s linear infinite}
+ .film:after{animation:drift 9s ease-in-out infinite alternate}
+ .film #actor,.reward-icon,.seals i{animation:revealSeal .5s ease-out backwards}
+  body.quiet .reward-icon{animation:none}
+}
+@media(max-width:480px){.film #actor{left:3%;height:70%;top:20%}.sigil,.halo{right:5%;height:48%;top:22%}.seals{gap:5px}.film{height:48vw}}
+@media(max-height:470px){.modal:has(.film) h2,.modal:has(.film) .tag{display:none}.film{height:38dvh}#caption{min-height:0;margin:4px 0}.modal:has(.film) .actions{margin:0;padding:2px}}
+.motif{width:72%;grid-area:1/1;justify-self:center;filter:drop-shadow(0 0 6px var(--light))}
+.sigil{grid-template-columns:100%;grid-template-rows:100%}
+.m0{transform:rotate(calc(var(--phase,0)*180deg))}
+.m1,.m5{transform:translateY(calc(var(--phase,0)*-6%))}
+.film.still *,.film.still:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#distance,.meter i,.film{transition:none}}
+.film.static *,.film.static:after{animation:none}.film.static{transition:none}

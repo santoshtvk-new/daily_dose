@@ -6,7 +6,7 @@ const c=freshCampaign();c.chapters[0].x=230;c.chapters[0].shards=[0,1,3,4];
 const data=new Map([[KEY,JSON.stringify(c)]]),events=new Map(),elements=new Map();
 const grad={addColorStop(){}};
 const ctx=new Proxy({}, {get:(obj,k)=>obj[k]??(k==='createRadialGradient'||k==='createLinearGradient'?()=>grad:()=>{}),set:(obj,k,v)=>(obj[k]=v,true)});
-function elem(id){let inner='';return {id,style:{},children:[],classList:{add(){},remove(){}},get innerHTML(){return inner},set innerHTML(v){inner=v;this.children=[];if(id==='overlay')for(const m of v.matchAll(/id="([^"]+)"[^>]*?(?:value="([^"]+)")?>/g)){const e=get(m[1]);e.children=[];if(m[2])e.value=m[2]}},append(b){this.children.push(b)},querySelector(){return this.children[0]},focus(){},getContext(){return ctx}}}
+function elem(id){let inner='';return {id,style:{},children:[],classList:{add(){},remove(){},toggle(){}},get innerHTML(){return inner},set innerHTML(v){inner=v;this.children=[];if(id==='overlay')for(const m of v.matchAll(/id="([^"]+)"[^>]*?(?:value="([^"]+)")?>/g)){const e=get(m[1]);e.children=[];if(m[2])e.value=m[2]}},append(b){this.children.push(b)},querySelector(){return this.children[0]},focus(){},getContext(){return ctx}}}
 function get(id){if(!elements.has(id))elements.set(id,elem(id));return elements.get(id)}
 globalThis.document={getElementById:get,createElement:()=>elem('new'),querySelectorAll:()=>[]};
 globalThis.window={addEventListener:(k,fn)=>events.set(k,fn)};
@@ -19,7 +19,7 @@ function click(label,id='actions'){const b=get(id).children.find(e=>e.textConten
 function tick(n=1){for(let i=0;i<n;i++){clock+=16.667;raf(clock)}}
 function press(k){events.get('keydown')({key:k,preventDefault(){}});tick();events.get('keyup')({key:k})}
 function move(k,n){events.get('keydown')({key:k,preventDefault(){}});tick(n);events.get('keyup')({key:k});events.get('blur')()}
-click('Begin adventure');press('e');click('I will help!');assert(saved().done.sage);
+click('Watch opening');tick(15);click('Pause');tick(2);click('Resume');click('Skip');click('Begin adventure');press('e');click('I will help!');assert(saved().done.sage);
 move('ArrowRight',114);press('f');move('ArrowRight',55);assert(saved().done.shrink);assert(saved().shards.includes(2));assert(saved().x>=1245);
 press('f');move('ArrowRight',27);press('e');click('Share your own water and help repair the spring','ethical');click('Continue');assert(saved().done.child);
 move('ArrowRight',103);press('e');assert(get('overlay').innerHTML.includes('Build a floating gate'));get('density').value='0.6';click('Test mechanism');click('Continue');assert(saved().done.lab);

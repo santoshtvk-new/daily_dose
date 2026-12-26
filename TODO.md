@@ -1,7 +1,7 @@
 # DHRUV — The VedicHero | Development roadmap & production TODO
 
 **Baseline:** v0.5, seven playable worlds, eight fictional Siddhis, nine Nidhis, original character art, interactive science labs, local saves, eight automated test suites.  
-**Status:** v0.6 core implemented. Nine automated suites pass. Desktop Chrome resume and settings checked. Physical devices and full campaign acceptance pending. **Canonical branch:** master_vedichero.  
+**Status** v0.7 playable. Eleven automated test files. Device QA remains open.
 **Release strategy:** five independently playable increments from v0.6 to v1.0. Dates are intentionally not promised; estimate after each MVP's discovery and device tests.
 
 ## North star
@@ -52,7 +52,7 @@ Controller mapping (proposal; configurable):
 | Jump | Space / W / Up | Jump button | south face (A / Cross) |
 | Interact | E | Interact | west face (X / Square) |
 | Activate power | F | Power | east face (B / Circle) |
-| Cycle/select power | menu / configurable key | power wheel | north face (Y / Triangle), shoulder buttons |
+| Cycle/select power | R or 1–8 inside wheel | Wheel | north face (Y / Triangle), shoulder buttons |
 | Focus | Q | Focus | right trigger |
 | Pause | Esc / pause button | Pause | Start/Menu |
 | Map/journal | buttons / configurable keys | compact HUD | View/Select or pause menu |
@@ -67,8 +67,9 @@ Controller mapping (proposal; configurable):
 ## MVP 2 — v0.7: Visual identity, cinematics & motion graphics
 
 ### M2-A: Visual system and storyboard
-- [ ] ART-01 Establish art bible from supplied original model sheets: silhouette, blue/gold costume, OM emblem, cape, expressions, color palette, scale and sprite alignment. Do not redesign hero without approval.
-- [ ] ART-02 Plan frames for idle, running, jump, landing, shrink, glide, grow, reach, anchor, channel, empathy and fabricate; use sprite sheets/atlas; keep source and license/provenance notes.
+Supplement to the storyboard · Six supplied poses share an atlas with 300 × 400 cells. Preserve the blue silhouette, gold cape, OM emblem and original expressions. Anchor at foot centre. Use idle for shrink and growth, fly for glide, power for reach, channel and fabrication, meditation for anchor and empathy. Allow 100 ms preparation, 250 ms cast, 130 ms recovery and 160 ms landing. Only the renderer reads the pose. Keep chapter names alongside their palette. See scripts/atlas.mjs for crop provenance. Further work includes cape animation, bespoke prop art, trails and physical device benchmarks.
+- [x] ART-01 Establish art bible from supplied original model sheets: silhouette, blue/gold costume, OM emblem, cape, expressions, color palette, scale and sprite alignment. Do not redesign hero without approval.
+- [x] ART-02 Plan frames for idle, running, jump, landing, shrink, glide, grow, reach, anchor, channel, empathy and fabricate; use sprite sheets/atlas; keep source and license/provenance notes.
 - [ ] ART-03 Create reusable environment layers (parallax, foliage, water, light, particles, weather, underwater currents, city energy paths), prop sprites and NPC expressions.
 - [ ] CIN-01 Approve storyboard below; produce low-resolution animatic first, then polished reusable clips. Keep user-facing text visually concise.
 
@@ -76,10 +77,10 @@ Controller mapping (proposal; configurable):
 - [ ] MOT-01 Add animation state machine with frame timing, blend/recovery poses, cape motion, ground contact, power-specific anticipation/action/recovery, collision-safe visual alignment.
 - [ ] MOT-02 Add restrained screen shake, particles, energy trails, camera easing, world-restoration before/after effects, reward animation and readable quest feedback. No strobe effects; reduced-motion mode disables shake/zoom/trails.
 - [ ] MOT-03 Add distinctive lighting and chakra accents, animated NPC idle/gesture, atmospheric background layers, smoother menu/map and HUD transitions. Color is never the sole status cue.
-- [ ] CIN-02 Implement timeline-driven 30–35 second opening (original artwork, text, optional voice; skippable and replayable).
-- [ ] CIN-03 Implement 5–8 second transition clips between worlds: preview next power, hero silhouette/pose, one scientific problem, objective and playable handoff. Stage VI previews combinations rather than a new Siddhi.
-- [ ] CIN-04 Provide captions, pause/skip, transcript, first-visit autoplay only after user consent, no forced motion or sound; fall back to a static card if video unsupported.
-- [ ] AUD-01 Create original soundtrack and sound effects (calm ambience, power activation, shard, interaction, puzzle feedback, reward, transitions). Use original audio generation or properly licensed assets, no copied melodies. Separate music/effects/voice volume and mute; never require sound to solve a puzzle.
+- [x] CIN-02 Implement timeline-driven 30–35 second opening (original artwork, text, optional voice; skippable and replayable).
+- [x] CIN-03 Implement 5–8 second transition clips between worlds: preview next power, hero silhouette/pose, one scientific problem, objective and playable handoff. Stage VI previews combinations rather than a new Siddhi.
+- [x] CIN-04 Provide captions, pause/skip, transcript, first-visit autoplay only after user consent, no forced motion or sound; fall back to a static card if video unsupported.
+- [x] AUD-01 Create original soundtrack and sound effects (calm ambience, power activation, shard, interaction, puzzle feedback, reward, transitions). Use original audio generation or properly licensed assets, no copied melodies. Separate music/effects/voice volume and mute; never require sound to solve a puzzle.
 - [ ] PERF-01 Compress sprites and video (WebM plus MP4 fallback if appropriate), lazy-load upcoming world assets, preload essentials, provide low-effects mode. Target smooth animation on representative devices; measure actual frame times and loading.
 
 ### M2-C: Acceptance
@@ -199,5 +200,5 @@ Cutscene state: store seen/unseen and preferences separately from completion; pl
 
 ## Current priority
 
-Next verify M1-C on physical devices. Complete shortcut customization and contextual tutorials before cinematic production.
+Next validate M1-C and M2-C on physical phones and controllers. Review story art and motion before expanding the campaign.
 
