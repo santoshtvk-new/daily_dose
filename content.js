@@ -1,0 +1,31 @@
+export const chakras=[
+["Muladhara","Root","LAM","#e56969","Stability and service"],["Svadhisthana","Sacral","VAM","#f29b54","Creativity and emotions"],["Manipura","Solar plexus","RAM","#f4d165","Confidence and responsibility"],["Anahata","Heart","YAM","#73cd91","Compassion"],["Vishuddha","Throat","HAM","#68c8e5","Truthful communication"],["Ajna","Third eye","AUM","#9b9bef","Reflection and discernment"],["Sahasrara","Crown","AUM","#d4a3ef","Meaning and interconnectedness"]];
+export const powers=[
+["Anima","Shrink","Pass through narrow gaps and inspect miniature mechanisms.",0],
+["Laghima","Glide","Float over hazards and traverse long jumps.",0],
+["Mahima","Expand","Support structures and lift oversized obstacles.",1],
+["Prapti","Reach","Retrieve distant objects and deliver supplies.",2],
+["Garima","Anchor","Resist moving platforms and balance machinery.",2],
+["Ishitva","Element stewardship","Redirect fictional elemental flows to protect ecosystems.",3],
+["Vashitva","Empathy","Calm conflicts through listening and voluntary cooperation; no mind control.",4],
+["Kamavasayitva","Manifest","Create a limited helpful tool from collected resources.",6]];
+export const worlds=[
+["The Forgotten Spring","Gurukul Valley","Root · Anima, Laghima","Water, density, community repair"],
+["River of Reflection","Living wetlands","Sacral · Mahima","Water cycles, habitats, creative engineering"],
+["The Sun Engine","Ancient observatory","Solar plexus · Prapti, Garima","Light, shadows, energy, measurement"],
+["Forest of Kindness","Sacred grove","Heart · Ishitva","Biodiversity and restoration"],
+["The Echoing Library","Temple town","Throat · Vashitva","Sound, communication, evidence"],
+["The City Beneath","Legend-inspired Dwarka","Third eye","Archaeology, buoyancy, uncertainty"],
+["The Bridge of Ages","Future India","Crown · Kamavasayitva","Systems thinking, sustainability, service"]];
+export const treasures=["Padma","Mahapadma","Shankha","Makara","Kachchhapa","Mukunda","Nanda","Nila","Kharva"];
+export const journal=[
+{title:"The Vedas and the Upanishads",type:"Text & tradition",body:"The Vedas are foundational Sanskrit sacred collections. The Upanishads explore questions of self, reality and knowledge. The game invites inquiry and reflection, not a test of religious belief."},
+{title:"The seven chakras",type:"Tradition",body:"Chakras are described in spiritual and yogic traditions. The familiar seven-center system is one influential representation; details vary. They are not established anatomical organs. In this game, a chakra is a symbolic skill tree."},
+{title:"Ashta Siddhis",type:"Tradition / fiction",body:"Lists of extraordinary attainments differ across texts and traditions. Dhruv's eight abilities follow the character brief. Superhuman shrinking, levitation and teleportation are fictional gameplay, not skills humans can obtain through meditation."},
+{title:"Nava Nidhis",type:"Tradition / fiction",body:"Nine treasures are associated with traditional accounts of Kubera; names and interpretations vary. Here they represent nine service achievements, not a canonical mapping of each treasure to a virtue."},
+{title:"The density experiment",type:"Established science",body:"Density is mass divided by volume. An object with average density below that of water can float. A floating hollow container displaces water; buoyancy is an upward force. Dhruv's shrinking is fiction, not an application of density."},
+{title:"Dhruv's student identity",type:"Tradition / ethics",body:"The sacred thread can have educational and religious significance in some traditions. Dhruv treats it as a reminder to keep learning. The game does not claim that wearing it changes brain function."},
+{title:"Yugas and ancient technology",type:"Mythology / creative analogy",body:"The game may imagine ages and extraordinary journeys from epic traditions. Their cosmic timescales and miraculous events are not evidence that ancient people had aircraft, genetic engineering, or giant bodies."},
+{title:"The Ramayana and Mahabharata",type:"Epic traditions",body:"The epics inspire choices about duty, courage, restraint and compassion. Stories have many retellings; the game offers original adventures rather than declaring one interpretation definitive."}
+];
+export const questList=[["sage","Meet the sage"],["shrink","Recover the lost gear"],["child","Help Mira"],["lab","Solve the floating gate"],["wheel","Restore the water wheel"]];
