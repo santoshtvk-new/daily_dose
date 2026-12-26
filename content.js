@@ -2,7 +2,7 @@ export const chakras=[
 ["Muladhara","Root","LAM","#e56969","Stability and service"],["Svadhisthana","Sacral","VAM","#f29b54","Creativity and emotions"],["Manipura","Solar plexus","RAM","#f4d165","Confidence and responsibility"],["Anahata","Heart","YAM","#73cd91","Compassion"],["Vishuddha","Throat","HAM","#68c8e5","Truthful communication"],["Ajna","Third eye","AUM","#9b9bef","Reflection and discernment"],["Sahasrara","Crown","AUM","#d4a3ef","Meaning and interconnectedness"]];
 export const powers=[
 ["Anima","Shrink","Pass through narrow gaps and inspect miniature mechanisms.",0],
-["Laghima","Glide","Float over hazards and traverse long jumps.",0],
+["Laghima","Glide","Float over hazards, traverse long jumps, and guide the lightened water wheel after the gate opens.",0],
 ["Mahima","Expand","Support structures and lift oversized obstacles.",1],
 ["Prapti","Reach","Retrieve distant objects and deliver supplies.",2],
 ["Garima","Anchor","Resist moving platforms and balance machinery.",2],

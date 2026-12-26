@@ -1,5 +1,5 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.2 · Chapters I–III
+Version 0.3 · Enhanced Chapter I; Chapters II–III retained
 
 ## Run
 Extract this ZIP, open dhruv-game in VS Code, open a terminal and run:
@@ -12,11 +12,14 @@ Open http://localhost:8000/. No dependencies, build, backend, or API key require
 - III: The Sun Engine — Manipura; Prapti & Garima; Shankha.
 - IV–VII are planned, not playable.
 
-Complete the five main quests and collect five shards in each chapter.
+Complete all main quests and collect five shards in each chapter. Chapter I has six quests, including Laghima wheel transport.
 After completion enter the next world using the reward modal, sidebar button,
 world map, or portal near the right edge. Revisit unlocked worlds at any time.
-Powers and earned treasures carry across chapters. Each chapter keeps its own
+Powers and earned treasures carry across chapters. Stage I adds a persisted wheel position and automatic milestone checkpoints. Each chapter keeps its own
 quests, shards, checkpoint and focus.
+
+## Stage I — The Forgotten Spring
+Meet Acharya Dev, activate Anima, and walk through the tunnel to collect the brass gear automatically. The gear and nearby shard are separate. Help Mira, solve the gate lab, and approach the wheel from the left. Select Laghima (or interact with the wheel to activate it), press F if needed, and hold Right to guide the wheel through the open gate to its mount. The wheel rises only while actively guided. A completion dialogue allows you to fit the gear and restore the spring when all requirements are met.
 
 ## Controls
 Left/right (A/D), Space/Up/W jump, E interact, F activate selected power,
@@ -39,6 +42,7 @@ Previous v1 storage is retained as a migration fallback; new saves use v2.
 - chapters.js — playable world geometry and quest data
 - save.js — campaign state, unlocking, reward and migration logic
 - puzzles.js — water and optics labs
+- spring.js — Stage I inventory, wheel transport and migration rules
 - style.css — responsive styling
 - design.html — updated design document
 - assets/ — supplied original character model sheets/portraits

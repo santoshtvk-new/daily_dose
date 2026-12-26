@@ -1,0 +1,27 @@
+// Run real game module with deterministic input, storage, and a minimal fake DOM/canvas.
+// This verifies the gameplay path, not pixels or browser/device rendering.
+import assert from 'node:assert/strict';
+import {freshCampaign,KEY} from '../save.js';
+const c=freshCampaign();c.chapters[0].x=230;c.chapters[0].shards=[0,1,3,4];
+const data=new Map([[KEY,JSON.stringify(c)]]),events=new Map(),elements=new Map();
+const grad={addColorStop(){}};
+const ctx=new Proxy({}, {get:(obj,k)=>obj[k]??(k==='createRadialGradient'||k==='createLinearGradient'?()=>grad:()=>{}),set:(obj,k,v)=>(obj[k]=v,true)});
+function elem(id){let inner='';return {id,style:{},children:[],classList:{add(){},remove(){}},get innerHTML(){return inner},set innerHTML(v){inner=v;this.children=[];if(id==='overlay')for(const m of v.matchAll(/id="([^"]+)"[^>]*?(?:value="([^"]+)")?>/g)){const e=get(m[1]);e.children=[];if(m[2])e.value=m[2]}},append(b){this.children.push(b)},querySelector(){return this.children[0]},focus(){},getContext(){return ctx}}}
+function get(id){if(!elements.has(id))elements.set(id,elem(id));return elements.get(id)}
+globalThis.document={getElementById:get,createElement:()=>elem('new'),querySelectorAll:()=>[]};
+globalThis.window={addEventListener:(k,fn)=>events.set(k,fn)};
+globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+globalThis.Image=class {};
+let raf,clock=0;Object.defineProperty(globalThis,'performance',{value:{now:()=>clock}});globalThis.requestAnimationFrame=fn=>{raf=fn};
+await import('../game.js');
+const saved=()=>JSON.parse(data.get(KEY)).chapters[0];
+function click(label,id='actions'){const b=get(id).children.find(e=>e.textContent===label);assert(b,'missing button: '+label);b.onclick()}
+function tick(n=1){for(let i=0;i<n;i++){clock+=16.667;raf(clock)}}
+function press(k){events.get('keydown')({key:k,preventDefault(){}});tick();events.get('keyup')({key:k})}
+function move(k,n){events.get('keydown')({key:k,preventDefault(){}});tick(n);events.get('keyup')({key:k});events.get('blur')()}
+click('Begin adventure');press('e');click('I will help!');assert(saved().done.sage);
+move('ArrowRight',114);press('f');move('ArrowRight',55);assert(saved().done.shrink);assert(saved().shards.includes(2));assert(saved().x>=1245);
+press('f');move('ArrowRight',27);press('e');click('Share your own water and help repair the spring','ethical');click('Continue');assert(saved().done.child);
+move('ArrowRight',103);press('e');assert(get('overlay').innerHTML.includes('Build a floating gate'));get('density').value='0.6';click('Test mechanism');click('Continue');assert(saved().done.lab);
+move('ArrowRight',12);press('e');assert(get('overlay').innerHTML.includes('stranded water wheel'));click('Activate Laghima');move('ArrowRight',220);assert(saved().done.transport,'wheel was delivered');assert.equal(saved().wheelX,2940);click('Fit the gear and turn the wheel');assert(saved().completed,'spring restored');assert(get('overlay').innerHTML.includes('Padma Nidhi earned'));
+click('Enter Chapter II · River of Reflection');assert.equal(JSON.parse(data.get(KEY)).current,1);console.log('PASS: runtime mentor, automatic gear, Mira, gate, wheel delivery, restoration, reward and transition using actual input handlers');
