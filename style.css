@@ -138,3 +138,91 @@ button.primary,.moves [data-key=" "]{background:linear-gradient(120deg,#ffe6a0,#
 .heroquote img,.intro img{filter:drop-shadow(0 5px 7px #020d1a88)}
 #riverTrial{display:block;width:100%;height:auto;aspect-ratio:600/194;border-radius:14px}
 #trialStatus{color:#96f8d6}
+
+/* v0.8.1 · immersive small-screen play */
+.pocket{display:none}
+body.mobilePlay{--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right));--b:max(12px,env(safe-area-inset-bottom));--t:max(8px,env(safe-area-inset-top));--key:clamp(46px,min(7.1vw,14dvh),68px);--gap:clamp(5px,1vw,11px);padding:0;position:fixed;inset:0;min-height:0;height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;font-family:system-ui,sans-serif}
+.mobilePlay header,.mobilePlay aside,.mobilePlay footer,.mobilePlay .keys,.mobilePlay #device,.mobilePlay .stagebottom,.mobilePlay .chapter .kicker,.mobilePlay .chapter small{display:none}
+body.mobilePlay main,.mobilePlay .game,.mobilePlay .stage{display:block;width:100%;height:100%;margin:0;padding:0;max-width:none;border:0;border-radius:0;aspect-ratio:auto;box-shadow:none;overflow:hidden}
+.mobilePlay .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#03152591,transparent 25%,transparent 75%,#040f20a6);pointer-events:none}
+.mobilePlay .pocket,.mobilePlay .hud{position:absolute;inset:var(--t) var(--r) auto var(--l);display:flex;align-items:center;pointer-events:none;z-index:3;gap:7px}
+.mobilePlay .pocket button{display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%;border:1px solid #ffe5a67a;background:#071c31de;color:#ffefc8;box-shadow:0 3px 9px #07172b45;font:bold 19px system-ui;pointer-events:auto;touch-action:manipulation}
+.mobilePlay #pocketQuest{width:180px;display:flex;position:relative;border-radius:25px 12px 12px 25px;margin-right:auto;text-align:left}
+#pocketFace{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid #eec473;background:radial-gradient(#53859e,#152039)}
+#pocketPower{position:absolute;left:51px;top:20px;font:600 10px/1 system-ui;color:#78ebdb;letter-spacing:.3px}
+#pocketPower.active:after{content:" · ON";color:#ffdb82}
+.mobilePlay .hud{z-index:4;right:calc(var(--r) + 103px);height:44px}
+.mobilePlay .chapter{min-width:0;width:180px;padding:0 10px 0 52px;border:none;background:none}
+.mobilePlay .chapter strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#fff4d4;font:700 12px/15px Georgia,serif;margin:0 0 14px}
+.mobilePlay .meter{height:4px}
+.mobilePlay .stats{display:flex;gap:6px}
+.mobilePlay .stats span{font:600 13px system-ui;color:#ffdd96;background:#081e32d9;border:1px solid #d0deff42;border-radius:20px;padding:6px 10px}
+.mobilePlay .controlbar{display:block;position:absolute;inset:auto var(--r) var(--b) var(--l);padding:0;z-index:5;pointer-events:none}
+.mobilePlay .touch{width:100%;align-items:end;gap:0}
+.mobilePlay .touch button,.mobilePlay #stick{pointer-events:auto;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.mobilePlay .touch button{flex:none;display:grid;place-content:center;justify-items:center;width:var(--key);height:var(--key);padding:0;min-width:44px;min-height:44px;line-height:1;border-radius:50%;border:1.5px solid #d6f4ff9e;background:radial-gradient(ellipse at top,#274f68d9,#04172ae6);box-shadow:inset 0 0 0 3px #07152555,0 3px 8px #03112570;font:600 clamp(10px,1.35vw,13px)/1.05 system-ui;color:#f7faff;transition:transform 80ms,box-shadow 80ms}
+.mobilePlay .movement{gap:var(--gap);margin:0 1vw 3px}
+.mobilePlay .movement button{font-size:21px;width:calc(var(--key)*1.16);height:calc(var(--key)*1.16)}
+.mobilePlay .moves{display:grid;grid-template-columns:var(--key) var(--key) calc(1.22 * var(--key));grid-template-rows:var(--key) calc(var(--key)*1.18);gap:var(--gap);align-items:end}
+.mobilePlay .moves button:before{font:700 calc(.4 * var(--key))/1 system-ui;margin-bottom:2px}
+.mobilePlay .moves [data-key=powers]{grid-area:1/2}
+.mobilePlay .moves [data-key=powers]:before{content:"☸"}
+.mobilePlay .moves [data-key=e]{grid-area:1/3;justify-self:center}
+.mobilePlay .moves [data-key=e]:before{content:"•••";letter-spacing:1px;font-size:14px}
+.mobilePlay .moves [data-key=q]{grid-area:2/1}
+.mobilePlay .moves [data-key=q]:before{content:"◎"}
+.mobilePlay .moves [data-key=f]{grid-area:2/2;border-color:#73fbe3;color:#bafff2;background:radial-gradient(ellipse at top,#226d78ef,#042438ef)}
+.mobilePlay .moves [data-key=f]:before{content:"✦"}
+.mobilePlay .moves [data-key=" "]{grid-area:2/3;width:calc(1.18 * var(--key));height:calc(1.18 * var(--key));background:linear-gradient(#ffe9a5,#e8a044);border-color:#fff1ba;color:#112640;box-shadow:inset 0 -4px #ad661855,0 3px 13px #07172b80;font-weight:800}
+.mobilePlay .moves [data-key=" "]:before{content:"↑";font-size:calc(.5 * var(--key))}
+.mobilePlay #talkTouch.ready{border-color:#ffd878;color:#ffdc82;box-shadow:0 0 0 3px #ffd56752,0 2px 12px #07162670}
+.mobilePlay .touch button.held{transform:scale(.93);box-shadow:0 0 0 3px #adffee,0 0 22px #58dece}
+.mobilePlay .hint{z-index:2;bottom:calc(var(--b) + 6px);width:max-content;max-width:calc(100% - var(--l) - var(--r) - 6.7 * var(--key) - 4 * var(--gap));font:600 clamp(12px,1.6vw,15px)/1.25 system-ui;padding:7px 12px;box-shadow:0 3px 8px #06162650;border-radius:16px;background:#071c31e8}
+.mobilePlay #route{z-index:2;height:3px}
+.mobilePlay .overlay.open{position:fixed;inset:0;z-index:100;padding:var(--t) var(--r) var(--b) var(--l);background:#041326a8}
+.mobilePlay .modal{max-height:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mobilePlay .modal .actions{position:static;flex-wrap:wrap}
+.mobilePlay:has(.overlay.open) .controlbar,.mobilePlay:has(.overlay.open) .pocket,.mobilePlay:has(.overlay.open) .hud,.mobilePlay:has(.overlay.open) .hint{visibility:hidden}
+.pocketGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.pocketGrid button{font-size:14px;padding:7px}
+@media(orientation:portrait){
+ body.mobilePlay{--key:clamp(46px,13.7vw,72px);--deck:calc(2.18 * var(--key) + var(--b) + 25px)}
+ .mobilePlay .stage{height:calc(100% - var(--deck))}
+ .mobilePlay .controlbar{bottom:var(--b)}
+ .mobilePlay .hint{max-width:94%;bottom:10px;font-size:14px}
+ .mobilePlay .stats{position:absolute;left:0;top:50px}
+ .mobilePlay .moves{grid-template-columns:repeat(2,var(--key)) calc(1.2 * var(--key))}
+ .mobilePlay .movement{margin:0}
+ .mobilePlay.analog #stick{width:clamp(96px,31vw,124px)}
+ .pocketGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-width:670px){
+ .mobilePlay .stats span{padding:5px;font-size:11px}
+ .mobilePlay .hint{font-size:12px;padding:5px 7px;max-width:calc(100% - var(--l) - var(--r) - 290px);left:46%}
+ .mobilePlay.southpaw .hint{left:54%}
+}
+@media(max-width:480px) and (orientation:landscape){
+ .mobilePlay .stats{display:none}
+ .mobilePlay .hint{left:50%!important;top:56px;bottom:auto;max-width:85%}
+}
+.mobilePlay #pocketQuest:after{content:"❯";position:absolute;right:8px;top:18px;font-size:10px;color:#ffd387}
+.mobilePlay .modal:has(.dial){max-width:100%;padding:8px}
+.mobilePlay .modal input[type=range]{max-width:100%}
+.mobilePlay .moves button:before{font-variant-emoji:text}
+@media(orientation:portrait){
+ .mobilePlay .controlbar:before{content:"";position:absolute;inset:-8px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#efcd8190,transparent)}
+ .mobilePlay .movement{margin-bottom:calc(var(--key)*.38)}
+}
+@media(max-width:350px) and (orientation:portrait){
+ .mobilePlay{--key:44px;--gap:4px}
+ .mobilePlay .stats span{font-size:12px;padding:4px 8px}
+ .mobilePlay .movement button{width:46px;height:48px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ .mobilePlay .modal:not(:has(.dial)){padding:12px 16px;font-size:14px}
+ .mobilePlay .modal h2{margin:4px 0;font-size:21px}
+ .mobilePlay .modal p{margin:7px 0}
+ .mobilePlay .modal .actions{margin:6px 0 0;padding:4px}
+ .mobilePlay .intro img{max-height:132px;object-fit:contain}
+}
+body.mobilePlay.analog .movement button{display:none}

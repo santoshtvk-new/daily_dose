@@ -1,3 +1,8 @@
+# v0.8.1 — Mobile play
+
+- Added adaptive camera framing, compact quest and focus HUD, a collapsible menu and safe-area spacing for thumb controls. Portrait keeps controls below the world.
+- Added viewport tests. Existing save format and quest progression are unchanged.
+
 # v0.8 — Field trail
 
 - Seven optional field investigations with adjustable experiments, escalating hints, two modes, one-time kindness and saved seals. Added a chapter trail, mission history, practice scenarios, cooperative repair and a checkpoint raft trial.

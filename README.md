@@ -1,5 +1,8 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.8 · The seven-world campaign
+Version 0.8.1 · The seven-world campaign
+
+## Mobile play
+In landscape, use the thumb controls over the scenery. In portrait, controls sit below the world. Tap Dhruv for quests or open the menu for the map, journal, fullscreen and control settings.
 
 ## Field trail
 Press T or select Trail. Find the star marker, equip the indicated power and interact. In Chapter I, stay tiny after collecting the brass gear and press E inside the aqueduct. Guardian adds a second challenge and reduces hints. Both modes share one kindness reward per world. Use Trail for practice, the raft challenge and field notes.
