@@ -1,0 +1,22 @@
+// Data-driven chapter definitions. Coordinates are in world units.
+export const chapters=[
+ {id:0,title:'The Forgotten Spring',region:'Gurukul Valley',goal:'Restore the spring',summary:'Help the village before the last water wheel stops.',story:'A quiet valley has lost its water. A broken wheel, a missing gear and a mysterious floating gate stand between the villagers and their spring.',reward:'Padma',virtue:'Service',ending:'The wheel turns, the spring flows again, and Mira plants her seedling. Her message points toward a struggling wetland downstream.',mentor:'sage',unlock:[0,1],length:3300,
+ quests:[['sage','Meet the sage'],['shrink','Recover the lost gear'],['child','Help Mira'],['lab','Solve the floating gate'],['wheel','Restore the water wheel']],
+ platforms:[{x:330,y:440,w:170},{x:520,y:365,w:150},{x:700,y:440,w:170},{x:1540,y:440,w:160},{x:1735,y:365,w:160},{x:1920,y:440,w:145},{x:2270,y:435,w:170}],
+ gems:[{x:380,y:405},{x:590,y:330},{x:1150,y:512},{x:1805,y:330},{x:2350,y:400}],
+ npcs:[{id:'sage',x:255,label:'SAGE',icon:'ॐ'},{id:'gear',x:1150,label:'LOST GEAR',icon:'⚙'},{id:'child',x:1440,label:'MIRA',icon:'♥'},{id:'lab',x:2120,label:'FLOATING GATE',icon:'⚗'},{id:'wheel',x:2850,label:'WATER WHEEL',icon:'⚙'}]},
+ {id:1,title:'River of Reflection',region:'Living Wetlands',goal:'Restore the wetlands',summary:'Protect a flooded settlement and the wildlife that depends on its river.',story:'Mira sends Dhruv downriver to a wetland where a storm has damaged a footbridge. A farmer and a young wildlife observer need a solution that protects both people and nature.',reward:'Mahapadma',virtue:'Stewardship',ending:'The bridge stands, water reaches the village and the wetland breathes again. A rescued observer sends Dhruv a message from an ancient-inspired observatory: its solar beacon has fallen dark.',mentor:'mentor',unlock:[2],length:3540,
+ quests:[['mentor','Meet Acharya Kavya'],['bridge','Support the broken bridge using Mahima'],['rescue','Help Anvi protect the nesting birds'],['water','Balance water distribution'],['restore','Restore the wetland gate']],
+ platforms:[{x:340,y:445,w:150},{x:510,y:370,w:180},{x:705,y:445,w:135},{x:1470,y:445,w:160},{x:1660,y:365,w:160},{x:1845,y:430,w:140},{x:2460,y:440,w:160}],
+ gems:[{x:400,y:410},{x:590,y:335},{x:1570,y:405},{x:1740,y:330},{x:2535,y:405}],
+ npcs:[{id:'mentor',x:250,label:'ACHARYA KAVYA',icon:'ॐ'},{id:'bridge',x:920,label:'BROKEN BRIDGE',icon:'⚒'},{id:'rescue',x:2050,label:'ANVI',icon:'♥'},{id:'water',x:2370,label:'WATER LAB',icon:'⚗'},{id:'restore',x:3040,label:'WETLAND GATE',icon:'✦'}],
+ areas:[[850,'LOTUS BANK'],[1400,'FLOODED CROSSING'],[2300,'BIRD SANCTUARY'],[2840,'WATER WORKSHOP'],[3540,'WETLAND GATE']]},
+ {id:2,title:'The Sun Engine',region:'Ancient Observatory',goal:'Relight the solar beacon',summary:'Restore an observatory using reflection, balance and responsible engineering.',story:'The observatory keeper Arjun finds its beacon dark and a lens stranded high above a courtyard. Dhruv must retrieve it and learn how light reflects before the night festival.',reward:'Shankha',virtue:'Discovery',ending:'The solar beacon shines and the young apprentices understand the power of evidence. The next message calls Dhruv toward the Forest of Kindness, an adventure planned for Chapter IV.',mentor:'mentor',unlock:[3,4],length:3650,
+ quests:[['mentor','Meet Acharya Arjun'],['lens','Retrieve the high lens with Prapti'],['anchor','Anchor the mechanism using Garima'],['light','Align the mirror beam'],['restore','Relight the solar beacon']],
+ platforms:[{x:330,y:440,w:170},{x:520,y:365,w:155},{x:715,y:435,w:150},{x:1300,y:440,w:165},{x:1495,y:360,w:170},{x:1710,y:440,w:160},{x:2480,y:440,w:190}],
+ gems:[{x:405,y:405},{x:595,y:330},{x:1370,y:405},{x:1570,y:325},{x:2570,y:405}],
+ npcs:[{id:'mentor',x:250,label:'ACHARYA ARJUN',icon:'ॐ'},{id:'lens',x:980,label:'HIGH LENS',icon:'◉'},{id:'anchor',x:1950,label:'UNSTABLE CRANK',icon:'⚖'},{id:'light',x:2310,label:'MIRROR LAB',icon:'☀'},{id:'restore',x:3140,label:'SOLAR BEACON',icon:'✦'}],
+ areas:[[850,'OBSERVATORY COURTYARD'],[1250,'LENS TOWER'],[2200,'WINDWORKS'],[2880,'OPTICS LAB'],[3650,'SOLAR BEACON']]}
+];
+export const romans=['I','II','III','IV','V','VI','VII'];
+export function requirements(ch,progress){return ch.quests.slice(0,-1).filter(([id])=>!progress.done[id]).map(([,label])=>label).concat(progress.shards.length<ch.gems.length?['Collect all '+ch.gems.length+' knowledge shards']:[])}

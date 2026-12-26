@@ -28,4 +28,9 @@ export const journal=[
 {title:"Yugas and ancient technology",type:"Mythology / creative analogy",body:"The game may imagine ages and extraordinary journeys from epic traditions. Their cosmic timescales and miraculous events are not evidence that ancient people had aircraft, genetic engineering, or giant bodies."},
 {title:"The Ramayana and Mahabharata",type:"Epic traditions",body:"The epics inspire choices about duty, courage, restraint and compassion. Stories have many retellings; the game offers original adventures rather than declaring one interpretation definitive."}
 ];
+journal.push(
+{title:"Water cycle and wetland stewardship",type:"Established science",body:"Sunlight drives evaporation. Water vapor can condense into droplets, and precipitation returns water to land and rivers. Wetlands provide habitats and can help store water. The allocation puzzle is a simplified model, not a prescription for real rivers."},
+{title:"Hanuman and Mahima",type:"Epic tradition / fiction",body:"Stories of Hanuman's extraordinary strength and changing size inspire the guardian's service. The size change is fictional; engineers use load paths, materials and supports to build safe bridges."},
+{title:"Mirrors and light",type:"Established science",body:"For specular reflection, the incident and reflected rays make equal angles with the surface normal. A rotating mirror changes the direction of a reflected ray. The Sun Engine is a fictional device inspired by real optics."},
+{title:"Learning through inquiry",type:"Upanishadic inspiration",body:"Questions about knowledge and understanding are central to many Upanishadic dialogues. The observatory story uses this theme to encourage patient observation, testing and revising ideas."});
 export const questList=[["sage","Meet the sage"],["shrink","Recover the lost gear"],["child","Help Mira"],["lab","Solve the floating gate"],["wheel","Restore the water wheel"]];
