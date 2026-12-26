@@ -1,3 +1,11 @@
+# v0.4 — The Sun Engine & Forest of Kindness
+
+- Expanded Chapter III with persistent Laghima lens transport, Garima crank, apprentice evidence mission, optics and energy-storage allocation, six shards and Shankha reward.
+- Added Chapter IV, Anahata, Ishitva field powers, three gated water channels, wildlife stewardship, habitat puzzle, six shards and Makara reward.
+- Added chapter-specific inventory, objective hints, checkpoints, four-world map and legacy save migration.
+- Preserve completed v0.3 rewards; migrate earlier saves without resetting progress.
+- Added field mechanics and resource puzzle tests; no existing assets replaced.
+
 # v0.3 — Opening adventure polish
 - Brass gear automatically enters inventory while Dhruv passes in Anima form, distinct from the knowledge shard.
 - Old v1/v2 saves with the previously overlapping gear shard migrate as having collected the gear; completed chapters retain rewards.

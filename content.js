@@ -6,7 +6,7 @@ export const powers=[
 ["Mahima","Expand","Support structures and lift oversized obstacles.",1],
 ["Prapti","Reach","Retrieve distant objects and deliver supplies.",2],
 ["Garima","Anchor","Resist moving platforms and balance machinery.",2],
-["Ishitva","Element stewardship","Redirect fictional elemental flows to protect ecosystems.",3],
+["Ishitva","Element stewardship","Restore dry channels with fictional water-guiding power. Stand near a channel and press F.",3],
 ["Vashitva","Empathy","Calm conflicts through listening and voluntary cooperation; no mind control.",4],
 ["Kamavasayitva","Manifest","Create a limited helpful tool from collected resources.",6]];
 export const worlds=[
@@ -34,3 +34,9 @@ journal.push(
 {title:"Mirrors and light",type:"Established science",body:"For specular reflection, the incident and reflected rays make equal angles with the surface normal. A rotating mirror changes the direction of a reflected ray. The Sun Engine is a fictional device inspired by real optics."},
 {title:"Learning through inquiry",type:"Upanishadic inspiration",body:"Questions about knowledge and understanding are central to many Upanishadic dialogues. The observatory story uses this theme to encourage patient observation, testing and revising ideas."});
 export const questList=[["sage","Meet the sage"],["shrink","Recover the lost gear"],["child","Help Mira"],["lab","Solve the floating gate"],["wheel","Restore the water wheel"]];
+
+journal.push(
+{title:"Energy storage and solar power",type:"Established science",body:"Solar photovoltaic cells convert light into electrical energy. Batteries store energy chemically and supply it later. The fictional Sun Engine uses a simplified energy budget to reward conservation."},
+{title:"Anahata and compassion",type:"Tradition / fiction",body:"Anahata is associated with the heart in the familiar chakra tradition. Dhruv's water-guiding Ishitva is invented gameplay, not a claim that people can control natural elements with thought."},
+{title:"Biodiversity and habitat",type:"Established science",body:"A healthy habitat provides suitable food, water, shelter and space. Native plant diversity can support pollinators; the actual needs depend on local ecosystems."},
+{title:"Respect for life",type:"Ethical reflection",body:"Many Indian traditions value non-harm (ahimsa). Dhruv applies this idea by protecting habitats and seeking trained help for injured wildlife, rather than trying to control animals."});

@@ -10,9 +10,10 @@ Open http://localhost:8000/. No dependencies, build, backend, or API key require
 - I: The Forgotten Spring — Muladhara; Anima & Laghima; Padma.
 - II: River of Reflection — Svadhisthana; Mahima; Mahapadma.
 - III: The Sun Engine — Manipura; Prapti & Garima; Shankha.
-- IV–VII are planned, not playable.
+- IV: Forest of Kindness — Anahata; Ishitva; Makara.
+- V–VII are planned, not playable.
 
-Complete all main quests and collect five shards in each chapter. Chapter I has six quests, including Laghima wheel transport.
+Complete all main quests and collect five shards in Chapters I–II and six in Chapters III–IV. Chapter I has six quests, including Laghima wheel transport.
 After completion enter the next world using the reward modal, sidebar button,
 world map, or portal near the right edge. Revisit unlocked worlds at any time.
 Powers and earned treasures carry across chapters. Stage I adds a persisted wheel position and automatic milestone checkpoints. Each chapter keeps its own
@@ -20,6 +21,12 @@ quests, shards, checkpoint and focus.
 
 ## Stage I — The Forgotten Spring
 Meet Acharya Dev, activate Anima, and walk through the tunnel to collect the brass gear automatically. The gear and nearby shard are separate. Help Mira, solve the gate lab, and approach the wheel from the left. Select Laghima (or interact with the wheel to activate it), press F if needed, and hold Right to guide the wheel through the open gate to its mount. The wheel rises only while actively guided. A completion dialogue allows you to fit the gear and restore the spring when all requirements are met.
+
+## Stage III — The Sun Engine (expanded)
+Meet Arjun, retrieve the lens with Prapti from the ground, select Laghima and hold Right while just left of the lens to guide it to its cradle. Interact at the cradle while Laghima is active. Use Garima at the crank, help Rohan investigate without blame, align the mirror, and balance the solar energy budget. Restore the beacon after collecting all six shards. Lens delivery position and objective checkpoints persist.
+
+## Stage IV — Forest of Kindness
+Meet Vanika to unlock Ishitva. Stand near each dry channel and activate F with Ishitva selected. Help Tara seek a trained wildlife caretaker, then allocate habitat tokens across native flowers, shelter and water. Restore the three channels and collect six shards to earn Makara. Chapter V remains planned.
 
 ## Controls
 Left/right (A/D), Space/Up/W jump, E interact, F activate selected power,
@@ -31,6 +38,7 @@ Water and optics labs are interactive.
 ## Save
 LocalStorage key dhruv-guardians-v2 (per browser and origin). A v1 save on the
 same origin is automatically migrated with completed Chapter I intact.
+A v0.3 save keeps all completed chapters and rewards; Chapter IV is added automatically.
 Run on the same host/port as before to retain local progress. Pause > Save
 backup exports JSON; Pause > Restore backup imports it after confirmation.
 Previous v1 storage is retained as a migration fallback; new saves use v2.

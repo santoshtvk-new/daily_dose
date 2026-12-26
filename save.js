@@ -1,4 +1,5 @@
 import {chapters} from './chapters.js';
+import {normalizeAdvanced} from './advanced.js';
 import {normalizeSpring} from './spring.js';
 export const KEY='dhruv-guardians-v2',LEGACY='dhruv-guardians-v1';
 export const freshChapter=()=>({x:100,energy:100,shards:[],kindness:0,done:{},selected:0,completed:false});
@@ -8,7 +9,7 @@ export function normalize(raw={}){
  if(raw.version===1){c.chapters[0]={...freshChapter(),...raw,done:{...raw.done},shards:Array.isArray(raw.shards)?raw.shards:[]};delete c.chapters[0].version;delete c.chapters[0].unlocked;normalizeSpring(c.chapters[0],true);return c}
  if(raw.version!==2)return c;
  c.chapters=c.chapters.map((d,i)=>{const a=raw.chapters?.[i];if(!a||typeof a!=='object')return d;return {...d,...a,x:Math.min(chapters[i].length-45,Math.max(45,Number(a.x)||100)),energy:Math.max(0,Math.min(100,Number(a.energy)||0)),kindness:Math.max(0,Number(a.kindness)||0),done:a.done&&typeof a.done==='object'?a.done:{},shards:[...new Set((Array.isArray(a.shards)?a.shards:[]).filter(v=>Number.isInteger(v)&&v>=0&&v<chapters[i].gems.length))],completed:!!a.completed}});
- normalizeSpring(c.chapters[0],!raw.chapters?.[0]?.springVersion);c.current=Number.isInteger(raw.current)&&canEnter(c,raw.current)?raw.current:0;return c;
+ normalizeSpring(c.chapters[0],!raw.chapters?.[0]?.springVersion);c.chapters.forEach((p,i)=>normalizeAdvanced(p,i,chapters[i]));c.current=Number.isInteger(raw.current)&&canEnter(c,raw.current)?raw.current:0;return c;
 }
 export function canEnter(c,i){return Number.isInteger(i)&&i>=0&&i<chapters.length&&c.chapters.slice(0,i).every(p=>p.completed)}
 export function unlocked(c){return chapters.flatMap((ch,i)=>c.chapters[i].done[ch.mentor]||c.chapters[i].completed?ch.unlock:[])}
