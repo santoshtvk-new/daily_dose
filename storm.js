@@ -53,7 +53,7 @@ export function start(preview){
  saved={v:1,stage,storm:r.storm,won:saved.won||stage===7}
  try{localStorage.setItem(key,JSON.stringify(saved))}catch{storage=false}
  }
- function exit(){location.assign(location.pathname)}
+ function exit(){location.assign(preview?new URL('../',location.href):location.pathname)}
  function resume(){panel.hidden=true;dial=false;held.clear();jump=false}
  function menu(tag,title,body,items){
  held.clear();jump=false;dial=false;panel.hidden=false
@@ -82,7 +82,7 @@ export function start(preview){
  if(saved.won)items.push(['Storm replay',()=>begin(0,true)])
  if(preview)items.push(['Try any section',selectSection])
  items.push(['Campaign',exit])
- menu(preview?'Playtest • Separate preview save':'Special adventure • All eight Siddhis','The Night the River Climbed the Sky',
+ menu(preview?'Playtest • Separate preview save':'Advanced Adventures • All eight Siddhis','The Night the River Climbed the Sky',
  'The spring wheel is turning backwards. A boat rises past the temple roof. Dhruv jumps aboard.<br><br>“Good news. The wheel works. Slight problem with the sky.”<br><br>Move with ◀ ▶ or A D · Space to jump · R for powers · E to use or parry. Match the glowing station, then jump from the edge.',items)
  }
  function selectSection(){

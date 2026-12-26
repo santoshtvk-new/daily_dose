@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sky River • Local playtest</title>
+<body>Open this development page on localhost with ?storm=preview.
+<script type="module">
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+ && new URL(location.href).searchParams.get('storm')==='preview'){
+ const {start}=await import('../storm.js')
+ start(true)
+}
+</script></body></html>

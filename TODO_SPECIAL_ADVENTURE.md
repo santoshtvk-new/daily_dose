@@ -1,12 +1,12 @@
 # DHRUV — The Night the River Climbed the Sky
 
-**First playable build • v0.8.2 • One special adventure**
+**Advanced Adventures • v0.8.3 • Sky River**
 
 Keep this backlog independent of MVP-4 and MVP-5. The items below describe the target experience. Partially implemented items stay open. Additional Season 2 levels are out of scope.
 
 ## Playtest progress
 
-- [x] Access from Adventure and World map after all seven chapters, plus an independent preview at `?storm=preview` with a section selector.
+- [x] Access from Adventure and World map after all seven chapters, with an illustrated difficulty, progress and reward card. The section selector is isolated in the local development page.
 - [x] Playable route through boats, gears, mirrors, bell and all three guardian phases. Early version includes all eight powers, projectile parries, adjustable diagrams and timed reservoir management.
 - [x] Section saves, retry, cape, harder replay, gamepad mapping and reduced motion option. Normal and Storm routes exercised by automated simulation.
 - [ ] Expand this short prototype toward the intended duration. Add more paths, meaningful rescue choices, a visible rescue emblem, deeper enemy patterns and distinct scenery. Validate on real phones and controllers. Review cultural sources before including attributed text.

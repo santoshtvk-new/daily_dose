@@ -13,7 +13,17 @@ globalThis.window={addEventListener:(k,fn)=>events.set(k,fn)};
 globalThis.localStorage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
 globalThis.Image=class {};
 let raf,clock=0;Object.defineProperty(globalThis,'performance',{value:{now:()=>clock}});globalThis.requestAnimationFrame=fn=>{raf=fn};
-await import('../game.js');
+// Public preview URLs and incomplete direct entries must fall back to the campaign.
+for(const mode of ['preview','play']){
+ globalThis.location=new URL('https://example.test/welcome/welcome/vedichero/?lang=en&storm='+mode)
+ let target
+ globalThis.history={replaceState:(_,__,url)=>{target=url.href}}
+ if(mode==='preview')await import('../entrance.js?preview')
+ else await import('../entrance.js?play')
+ assert.equal(target,'https://example.test/welcome/welcome/vedichero/?lang=en')
+ assert.ok(get('overlay').innerHTML.includes('ADVENTURE'))
+}
+
 const saved=()=>JSON.parse(data.get(KEY)).chapters[0];
 function click(label,id='actions'){const b=get(id).children.find(e=>e.textContent===label);assert(b,'missing button: '+label);b.onclick()}
 function tick(n=1){for(let i=0;i<n;i++){clock+=16.667;raf(clock)}}

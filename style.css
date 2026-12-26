@@ -226,3 +226,23 @@ body.mobilePlay main,.mobilePlay .game,.mobilePlay .stage{display:block;width:10
  .mobilePlay .intro img{max-height:132px;object-fit:contain}
 }
 body.mobilePlay.analog .movement button{display:none}
+
+/* Advanced adventures share a full-width row in both menus. */
+button.skyCard{
+ grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;
+ padding:10px 14px;text-align:left;border:1px solid #cd9d62;border-radius:14px;
+ background:radial-gradient(ellipse at 10% 100%,#195464,transparent 62%),linear-gradient(125deg,#19274a,#151933);
+ color:#f9edd5;font:500 13px/1.35 system-ui;
+}
+.skyCard svg{width:clamp(60px,14vw,112px);flex:none}
+.skyCard>span{flex:1;min-width:0}
+.skyCard small{display:block;letter-spacing:.12em;text-transform:uppercase;color:#ffce81;font-size:10px;font-weight:800}
+.skyCard strong{display:block;font:700 22px Georgia;margin:2px 0}
+.skyCard b{font-size:12px;color:#8affea}
+.skyCard .skySteps{display:flex;gap:4px;margin:7px 0 4px;max-width:265px}
+.skySteps i{flex:1;border-radius:3px;height:5px;background:#455577}
+.skySteps i.lit{background:#ffd284}
+button.skyCard:disabled{opacity:1;border-color:#546482}
+.skyCard:disabled b{color:#ccdaef}
+.skyCard:enabled:is(:hover,:focus-visible){border-color:#8affea;box-shadow:inset 0 0 22px #8affea22}
+@media(max-width:420px){button.skyCard{padding:8px;gap:6px;font-size:12px}.skyCard small{letter-spacing:.04em}}

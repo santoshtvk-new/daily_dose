@@ -1,13 +1,20 @@
-import {skyUnlocked} from './sky-access.js'
-// Keep the campaign and the special run in separate document lifetimes.
-const mode=new URL(location.href).searchParams.get('storm')
-if(mode==='preview'||mode==='play'){
- document.body.style.visibility="hidden"
- const {load}=await import('./save.js')
- let eligible=false
+import {skyUnlocked} from './sky-access.js?v=083'
+import {load} from './save.js'
+
+// Production has only one route into Sky River. Never trust a URL as proof of progress.
+const url=new URL(location.href)
+const requested=url.searchParams.get('storm')
+let eligible=false
+if(requested==='play'){
  try{eligible=skyUnlocked(load(localStorage))}catch{}
- if(mode==='preview'||eligible){
-  const {start}=await import('./storm.js')
-  start(mode==='preview')
- }else location.replace(location.pathname)
-}else await import('./game.js?v=082')
+}
+if(eligible){
+ const {start}=await import('./storm.js?v=083')
+ start(false)
+}else{
+ if(requested!==null){
+  url.searchParams.delete('storm')
+  history.replaceState(null,'',url)
+ }
+ await import('./game.js?v=083')
+}

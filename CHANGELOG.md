@@ -1,3 +1,9 @@
+# v0.8.3 — Advanced Adventures
+
+- Integrated Sky River into the World map and mobile Adventure menu. The guardian card shows seven chapter marks, Hard difficulty and the Monsoon cape reward.
+- Restricted the section selector to a separate localhost development page. Production URLs now check campaign completion and ignore the old preview shortcut.
+- Preserved the three save keys and the independent expansion backlog. Updated Flask entry path instructions and dynamic import validation.
+
 # v0.8.2 — Sky River playtest
 
 - Added a separate post-campaign adventure with four traversal sections, three guardian phases, eight powers, interactive experiments and Storm replay.

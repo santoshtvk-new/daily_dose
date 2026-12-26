@@ -1,10 +1,14 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.8.2 · The seven-world campaign
+Version 0.8.3 · Advanced Adventures
 
-## Sky River special adventure
-Complete all seven chapters and select Sky River on the World map or mobile Adventure menu. To playtest any section independently, append `?storm=preview` to the game URL. Preview checkpoints, special adventure checkpoints and campaign saves are separate. Restart replaces only the active special checkpoint.
+## Advanced Adventures · Sky River
+Complete all seven chapters and select Sky River on the World map or mobile Adventure menu. The card shows chapter progress, difficulty and the Monsoon cape. Finish Sky River to unlock Storm replay. The hosted build requires campaign completion. Preview checkpoints, special adventure checkpoints and campaign saves are separate. Restart replaces only the active special checkpoint.
 
 Use A/D or arrows to move, Space to jump, R or 1–8 to pick a Siddhi, and E to interact or parry away from a station. On a controller use the left stick, A, Y and X. Pause to enable effects or reduce motion.
+
+### Local development
+
+Run `python -m http.server 8000 --bind 127.0.0.1` in the repository and open [the local section selector](http://127.0.0.1:8000/scripts/preview.html?storm=preview). The developer page is excluded from production builds. Use [the separate adventure backlog](TODO_SPECIAL_ADVENTURE.md) to track expansion work.
 
 ## Mobile play
 In landscape, use the thumb controls over the scenery. In portrait, controls sit below the world. Tap Dhruv for quests or open the menu for the map, journal, fullscreen and control settings.

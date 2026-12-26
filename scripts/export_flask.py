@@ -18,8 +18,8 @@ def export(destination):
         if not src.is_file():
             raise FileNotFoundError(src)
         if src.suffix == ".js":
-            for module in re.findall(r"""from\s*['"](\./[^'"]+)['"]""", src.read_text(encoding="utf8")):
-                if (src.parent / module).resolve() not in files:
+            for module in re.findall(r"""(?:from|import\s*\()\s*['"](\./[^'"]+)['"]""", src.read_text(encoding="utf8")):
+                if (src.parent / module.split("?")[0]).resolve() not in files:
                     raise FileNotFoundError(module)
     for src in files:
         dst = destination / src.relative_to(ROOT)

@@ -1,4 +1,4 @@
-import {skyUnlocked} from './sky-access.js'
+import {skyCard} from './sky-access.js?v=083'
 import {phoneQuery,viewport,follow} from './viewport.js'
 import {crossing} from './crossing.js'
 let trial=null
@@ -172,13 +172,11 @@ function powerMenu(){
  $('powerChoices').focus()
 }
 function stormCard(id){
- const n=campaign.chapters.filter(c=>c.completed).length
- const b=document.createElement('button')
- b.className='world-entry'
- b.textContent='✦ Sky River · '+(n===7?'Enter special adventure':n+'/7 chapters restored')
- b.disabled=!skyUnlocked(campaign)
- b.onclick=()=>{location.search='?storm=play'}
- $(id).append(b)
+ $(id).append(skyCard(campaign,()=>{
+  const url=new URL(location.href)
+  url.searchParams.set('storm','play')
+  location.assign(url)
+ }))
 }
 function worldMap(){show('The path of seven chakras','WORLD MAP','<p>Completed chapters can be revisited. New worlds unlock when their previous chapter is restored.</p><div id="worldChoices" class="worldlist"></div>',[['Return to adventure',close]]);worlds.forEach((w,i)=>{const b=document.createElement('button');b.className='world-entry';const allowed=canEnter(campaign,i),finished=campaign.chapters[i]?.completed;b.disabled=!allowed;b.innerHTML='<span class="map-orb" style="color:'+chakras[i][3]+'">'+(finished?'✓':i+1)+'</span><span><b>'+w[0]+'</b><small>'+w[1]+' · '+(i>=chapters.length?'Planned':finished?'Restored':i===stage?'Current chapter':allowed?'Unlocked':'Locked')+'</small></span>';b.onclick=()=>i===stage?close():switchStage(i);$('worldChoices').append(b)});stormCard('worldChoices')}
 function interactNew(id){
