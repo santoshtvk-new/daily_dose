@@ -1,3 +1,4 @@
+import {skyUnlocked} from './sky-access.js'
 import {phoneQuery,viewport,follow} from './viewport.js'
 import {crossing} from './crossing.js'
 let trial=null
@@ -170,7 +171,16 @@ function powerMenu(){
  $('powerChoices').tabIndex=-1
  $('powerChoices').focus()
 }
-function worldMap(){show('The path of seven chakras','WORLD MAP','<p>Completed chapters can be revisited. New worlds unlock when their previous chapter is restored.</p><div id="worldChoices" class="worldlist"></div>',[['Return to adventure',close]]);worlds.forEach((w,i)=>{const b=document.createElement('button');b.className='world-entry';const allowed=canEnter(campaign,i),finished=campaign.chapters[i]?.completed;b.disabled=!allowed;b.innerHTML='<span class="map-orb" style="color:'+chakras[i][3]+'">'+(finished?'✓':i+1)+'</span><span><b>'+w[0]+'</b><small>'+w[1]+' · '+(i>=chapters.length?'Planned':finished?'Restored':i===stage?'Current chapter':allowed?'Unlocked':'Locked')+'</small></span>';b.onclick=()=>i===stage?close():switchStage(i);$('worldChoices').append(b)})}
+function stormCard(id){
+ const n=campaign.chapters.filter(c=>c.completed).length
+ const b=document.createElement('button')
+ b.className='world-entry'
+ b.textContent='✦ Sky River · '+(n===7?'Enter special adventure':n+'/7 chapters restored')
+ b.disabled=!skyUnlocked(campaign)
+ b.onclick=()=>{location.search='?storm=play'}
+ $(id).append(b)
+}
+function worldMap(){show('The path of seven chakras','WORLD MAP','<p>Completed chapters can be revisited. New worlds unlock when their previous chapter is restored.</p><div id="worldChoices" class="worldlist"></div>',[['Return to adventure',close]]);worlds.forEach((w,i)=>{const b=document.createElement('button');b.className='world-entry';const allowed=canEnter(campaign,i),finished=campaign.chapters[i]?.completed;b.disabled=!allowed;b.innerHTML='<span class="map-orb" style="color:'+chakras[i][3]+'">'+(finished?'✓':i+1)+'</span><span><b>'+w[0]+'</b><small>'+w[1]+' · '+(i>=chapters.length?'Planned':finished?'Restored':i===stage?'Current chapter':allowed?'Unlocked':'Locked')+'</small></span>';b.onclick=()=>i===stage?close():switchStage(i);$('worldChoices').append(b)});stormCard('worldChoices')}
 function interactNew(id){
  if(id==='portal'){if(s.completed&&stage<chapters.length-1)switchStage(stage+1);else if(s.completed)ending();else toast('Restore this world before taking the portal.');return}
  if(stage>=4&&id===ch.mentor){const [title,body]=lateMentors[stage];show(title,'TRADITION + FICTION','<p>'+body+'</p><p>'+chakras[stage][0]+' is a traditional symbolic chakra. '+(ch.unlock.length?'New fictional ability: '+ch.unlock.map(i=>powers[i][0]).join(', '):'Use the powers already earned; no new Siddhi is required.')+'</p>',[['Accept the mission',()=>{if(!s.done.mentor){if(ch.unlock.length)s.selected=ch.unlock[0];done('mentor')}close();toast('Mission accepted!')}]]);return}
@@ -251,6 +261,7 @@ function mobileMenu(){
   if(id==='full'||id==='planBtn')close()
   $(id).onclick()
  }]))
+ stormCard('pocketGrid')
 }
 function questSheet(){
  updateHUD()

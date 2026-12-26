@@ -1,3 +1,9 @@
+# v0.8.2 — Sky River playtest
+
+- Added a separate post-campaign adventure with four traversal sections, three guardian phases, eight powers, interactive experiments and Storm replay.
+- Open Sky River from the World map or mobile Adventure menu after completing seven chapters. Use ?storm=preview for isolated testing with a section selector.
+- Added simulated route checks at two time steps in both difficulties. This is a short first playable build. Length, encounter variety and physical device tuning remain open.
+
 # v0.8.1 — Mobile play
 
 - Added adaptive camera framing, compact quest and focus HUD, a collapsible menu and safe-area spacing for thumb controls. Portrait keeps controls below the world.

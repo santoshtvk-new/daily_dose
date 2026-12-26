@@ -1,5 +1,10 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.8.1 · The seven-world campaign
+Version 0.8.2 · The seven-world campaign
+
+## Sky River special adventure
+Complete all seven chapters and select Sky River on the World map or mobile Adventure menu. To playtest any section independently, append `?storm=preview` to the game URL. Preview checkpoints, special adventure checkpoints and campaign saves are separate. Restart replaces only the active special checkpoint.
+
+Use A/D or arrows to move, Space to jump, R or 1–8 to pick a Siddhi, and E to interact or parry away from a station. On a controller use the left stick, A, Y and X. Pause to enable effects or reduce motion.
 
 ## Mobile play
 In landscape, use the thumb controls over the scenery. In portrait, controls sit below the world. Tap Dhruv for quests or open the menu for the map, journal, fullscreen and control settings.
