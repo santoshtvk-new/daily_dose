@@ -3,3 +3,64 @@
 .spring-items{background:#122333;border:1px solid #64778980;border-radius:10px;padding:12px;display:grid;gap:10px}.spring-items[hidden]{display:none}.section-label{font-size:11px;letter-spacing:1.4px;color:var(--gold);font-weight:800}.item-row{display:flex;align-items:center;gap:8px}.item-icon{display:grid;place-items:center;width:31px;height:31px;flex:none;color:#f3c46b;background:#2a4257;border:1px solid #aa9367;border-radius:7px;font-size:19px}.item-row>div{flex:1;min-width:0}.item-row b{font-size:13px}.item-row small{display:block;color:#a8c5d4;font-size:12px}.transport-track{height:5px;background:#32475a;border-radius:4px;overflow:hidden;margin-top:4px}.transport-track i{display:block;background:#89d4e6;height:100%;width:0;transition:width .15s}.objective{font-size:13px;line-height:1.45;color:#ffe1a1;border-top:1px solid #466077;padding-top:10px;margin:0}.siddhi-guide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.siddhi-guide>div{padding:12px;border:1px solid #597686;border-radius:9px;background:#142a3b}.siddhi-guide b{color:#f5d08b}.siddhi-guide p{font-size:14px;margin-bottom:0}@media(max-width:520px){.siddhi-guide{grid-template-columns:1fr}.siddhi-guide>div{padding:8px}}
 /* Late-world simulations */
 .pulse-row{display:flex;gap:.6rem;align-items:center;justify-content:center;height:75px;padding:12px;border-radius:10px;background:#112a3d;margin:12px 0}.pulse-row span{display:block;height:17px;border-radius:5px;background:#9cebe8;box-shadow:0 0 12px #8be7e866}.pulse-row .long{width:50px}.pulse-row .short{width:19px}.grid-metrics{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.grid-metrics span{flex:1;min-width:100px;border:1px solid #bca16955;border-radius:9px;padding:10px}.grid-metrics b{display:block;font-size:1.4rem;color:#ffdda0}
+
+/* v0.6 play surface */
+body{background:radial-gradient(ellipse at 25% 0,#173952,transparent 60%),#080f20;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{padding:12px 2.5vw;background:#080f20a6}
+nav{gap:5px}nav button{font-size:14px;padding:9px}
+button{background:linear-gradient(#243951,#152539);border-color:#47617b;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #85fff1;outline-offset:2px}
+button.primary,.moves [data-key=" "]{background:linear-gradient(120deg,#ffe6a0,#ebad4e);color:#17243b;font-weight:750}
+.stage{aspect-ratio:1200/650;box-shadow:0 16px 44px #0008,0 0 25px #4db8d318}
+#world{outline:0}
+#route{position:absolute;bottom:0;left:0;width:100%;height:4px;background:#172231}
+#distance{display:block;height:100%;transition:width .14s linear}
+#device{color:#a5c8dd}
+.collapsed main{grid-template-columns:1fr;max-width:1500px}
+.collapsed aside{display:none}
+.touch,.movement,.moves{display:flex;align-items:center;gap:6px}
+.touch{justify-content:space-between;width:100%;user-select:none;-webkit-user-select:none}
+.touch button{min-width:48px;min-height:48px;font-size:14px;border-radius:15px;box-shadow:inset 0 -4px #0003}
+.touch button.held{transform:translateY(2px);border-color:#80fce7;box-shadow:0 0 16px #67e9d666}
+.touch [data-key=f]{color:#90f9e8;border-color:#51c5b3}
+.southpaw .touch{flex-direction:row-reverse}
+#stick{display:none;width:110px;height:50px;border-radius:40px;background:#0a1424cc;border:1px solid #76c9d9;touch-action:none}
+#stick:after{content:"";display:block;margin:4px auto;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#daffff,#339491);transform:translateX(var(--dx,0px))}
+.analog #stick{display:block}.analog .movement button{display:none}
+.modal{background:linear-gradient(135deg,#1e3850,#0c182d 80%);border-color:#bd995d;overscroll-behavior:contain}
+.modal .actions{position:sticky;bottom:-1px;background:#101f33;padding:8px;border-radius:12px}
+.modal input[type=range]{min-height:44px}
+#bindList{display:flex;flex-wrap:wrap;gap:6px}
+.modal .choices button{line-height:1.4}
+@keyframes emerge{from{opacity:.4;transform:translateY(9px)}}
+@media(prefers-reduced-motion:no-preference){body:not(.quiet) .modal{animation:emerge .22s ease-out}}
+.quiet *{transition:none!important}
+@media(min-width:1000px) and (pointer:fine){.touch{width:auto}.controlbar{justify-content:space-between}.keys{font-size:14px}}
+@media(max-width:1000px){
+ main{display:block;margin:10px auto;padding:0 9px}
+ header{flex-wrap:wrap;gap:6px}nav{justify-content:center}nav button{font-size:13px;padding:6px 8px}
+ .overlay.open{position:fixed;inset:0;z-index:99;padding:12px;background:#061424c4}
+ .modal{font-size:16px;max-height:94dvh;padding:16px}
+ .modal .actions{position:static}
+ .hint{bottom:28px;width:max-content;max-width:94%;font-size:13px;padding:5px 10px}
+ .controlbar{padding:9px 0}.keys{display:none}
+ .touch button{flex:none;min-width:44px;padding:5px 8px}
+ .hud{inset:7px 7px auto}.chapter{padding:5px 8px;min-width:0}.chapter strong{font-size:14px;margin:0 0 4px}
+ .stats span{font-size:13px;padding:5px}.stats{gap:3px}
+}
+@media(max-width:600px){
+ .brand{margin:auto}.seal{height:34px;width:34px;font-size:20px}header p,.chapter .kicker,.chapter small,#planBtn{display:none}
+ nav{width:100%}.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ .moves button:first-child{grid-column:span 2}.touch{gap:4px}.movement{gap:3px}
+ .touch button{font-size:13px;padding:5px;min-height:46px}
+ .hint{bottom:5px;font-size:12px}.stagebottom{display:none}
+ .stage{overflow:visible;border-radius:6px}.modal .lab{flex-wrap:wrap}.modal .lab>div{min-width:140px}
+ #device{font-size:12px}.intro img{max-height:100px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ header{padding:0 4px;justify-content:center}.brand,#planBtn{display:none}nav button{min-height:34px;font-size:12px;padding:3px 7px}
+ main,.collapsed main{display:block;margin:2px auto;padding:0}
+ .stage{width:min(100%,calc((100dvh - 110px)*1.846));margin:auto}
+ .controlbar{padding:4px 8px}.keys,#device{display:none}.touch{width:100%}
+ .overlay.open{position:fixed;inset:0;z-index:99}.modal .actions{position:static}
+}

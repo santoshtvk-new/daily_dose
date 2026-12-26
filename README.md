@@ -1,8 +1,8 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.5 · The seven-world campaign
+Version 0.6 · The seven-world campaign
 
 ## Development roadmap
-The next five MVPs (v0.6–v1.0) are planned in [TODO.md](TODO.md), including input, visual production, gameplay, save/rewards, localization, optional Flask architecture and a cinematic storyboard. These are pending tasks, not released features.
+The next five MVPs (v0.6–v1.0) are planned in [TODO.md](TODO.md), including input, visual production, gameplay, save/rewards, localization, optional Flask architecture and a cinematic storyboard. MVP 1 is in device testing. Remaining work is tracked by checkbox.
 
 ## Run
 Extract this ZIP, open dhruv-game in VS Code, open a terminal and run:
@@ -45,6 +45,7 @@ Recover a beam with Prapti and a fastener with Anima (F then E). Use Kamavasayit
 ## Controls
 Left/right (A/D), Space/Up/W jump, E interact, F activate selected power,
 Q rest/focus. Choose powers from sidebar. Touch buttons on mobile.
+R opens powers, brackets cycle, M opens the map and J the journal. Controls saves additional letter shortcuts, reduced motion, left-handed layout, a touch stick and controller dead zone locally. On a standard gamepad press a button to connect. A jumps or confirms, X interacts, B activates or closes, Y selects, shoulders cycle, RT focuses, LT opens the journal, View opens the map and Start pauses. Browser and hardware support vary.
 Mahima must be active when interacting at the broken bridge. Prapti retrieves
 the high lens when near the tower; Garima must be active at the unstable crank.
 All labs are interactive. F activates selected powers; E interacts with stations. Q while stationary recovers focus when no power is active.

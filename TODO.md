@@ -1,7 +1,7 @@
 # DHRUV — The VedicHero | Development roadmap & production TODO
 
 **Baseline:** v0.5, seven playable worlds, eight fictional Siddhis, nine Nidhis, original character art, interactive science labs, local saves, eight automated test suites.  
-**Status:** planning only; all unchecked work below is deliberately pending. **Canonical branch:** master_vedichero.  
+**Status:** v0.6 core implemented. Nine automated suites pass. Desktop Chrome resume and settings checked. Physical devices and full campaign acceptance pending. **Canonical branch:** master_vedichero.  
 **Release strategy:** five independently playable increments from v0.6 to v1.0. Dates are intentionally not promised; estimate after each MVP's discovery and device tests.
 
 ## North star
@@ -32,17 +32,17 @@ Each MVP has three internal milestones: A — design/prototype, B — implementa
 ## MVP 1 — v0.6: Controls, responsive experience & foundation
 
 ### M1-A: Input architecture
-- [ ] IN-01 (P0) Extract input.js: a single action-state abstraction for move, jump, interact, activate power, focus, cycle power, pause, map and journal. Preserve keyboard aliases and avoid repeated activation while held.
-- [ ] IN-02 (P0) Handle held and one-shot actions independently, release stuck controls on pointer cancellation, blur, visibility change and gamepad disconnect; prevent game input while dialogs are open.
-- [ ] IN-03 (P0) Support independent horizontal movement + jump + power via multi-touch Pointer Events, pointer capture and touch-action isolation on controls; keep scrolling available outside the game.
-- [ ] IN-04 (P0) Implement Gamepad API polling for standard-mapped controllers: configurable dead zone, held vs pressed edges, reconnect and disconnect, keyboard fallback and no unsupported-device promises.
+- [x] IN-01 (P0) Extract input.js: a single action-state abstraction for move, jump, interact, activate power, focus, cycle power, pause, map and journal. Preserve keyboard aliases and avoid repeated activation while held.
+- [x] IN-02 (P0) Handle held and one-shot actions independently, release stuck controls on pointer cancellation, blur, visibility change and gamepad disconnect; prevent game input while dialogs are open.
+- [x] IN-03 (P0) Support independent horizontal movement + jump + power via multi-touch Pointer Events, pointer capture and touch-action isolation on controls; keep scrolling available outside the game.
+- [x] IN-04 (P0) Implement Gamepad API polling for standard-mapped controllers: configurable dead zone, held vs pressed edges, reconnect and disconnect, keyboard fallback and no unsupported-device promises.
 - [ ] IN-05 (P1) Add remapping, configurable sensitivity, left/right-handed touch layouts, controller prompts, action icon + text, persistent input preferences and reset defaults.
 
 ### M1-B: Responsive game shell
-- [ ] UI-01 (P0) Separate simulation coordinates from rendered canvas; fit viewport, device pixel ratio cap, responsive HUD, stable aspect ratio, resize/orientation handling, no stretched sprites.
-- [ ] UI-02 (P0) Landscape phone experience with thumb zones, collapsible quest panel and safe-area insets; portrait mode remains playable with compact HUD and controls below scene.
+- [x] UI-01 (P0) Separate simulation coordinates from rendered canvas; fit viewport, device pixel ratio cap, responsive HUD, stable aspect ratio, resize/orientation handling, no stretched sprites.
+- [x] UI-02 (P0) Landscape phone experience with thumb zones, collapsible quest panel and safe-area insets; portrait mode remains playable with compact HUD and controls below scene.
 - [ ] UI-03 (P0) Make dialogs and science labs touch-friendly (large hit areas, keyboard focus, scroll without losing action buttons), accessible labels, live status messages.
-- [ ] UI-04 (P1) Add fullscreen where supported and a clear exit; auto-pause on backgrounding; safe-area / notch support; no forced landscape.
+- [x] UI-04 (P1) Add fullscreen where supported and a clear exit; auto-pause on backgrounding; safe-area / notch support; no forced landscape.
 - [ ] UI-05 (P1) Add visual action prompts when a player approaches a station, power selected/active distinction, contextual tutorial, optional hold/toggle focus.
 
 Controller mapping (proposal; configurable):
@@ -199,5 +199,5 @@ Cutscene state: store seen/unseen and preferences separately from completion; pl
 
 ## Current priority
 
-Start **MVP 1 / M1-A (IN-01 through IN-04)**, then deliver an input and layout vertical slice of Chapter I. Do not start cinematic production or Flask migration before input and save compatibility are stable.
+Next verify M1-C on physical devices. Complete shortcut customization and contextual tutorials before cinematic production.
 

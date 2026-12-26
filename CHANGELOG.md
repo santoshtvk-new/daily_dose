@@ -1,3 +1,9 @@
+# v0.6 — Responsive controls and traversal
+
+- Unified multi-touch, keyboard and standard gamepad input. Added control preferences, pause on backgrounding and controller loss, fullscreen and collapsible quests.
+- Added jump buffering, brief ledge grace, shard streak feedback and power effects. Existing campaign saves retain their schema.
+- Added input regression coverage. Physical controller and phone validation remain open.
+
 # v0.5 — Complete seven-world campaign
 
 - Chapter V: Vashitva as voluntary dialogue, Anima duct, Prapti manuscript retrieval, resonance and visual digital-signal labs, evidence choice.
