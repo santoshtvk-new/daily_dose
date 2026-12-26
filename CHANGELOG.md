@@ -1,3 +1,7 @@
+# v0.7.1 — Pose cleanup
+
+- Removed model sheet labels and neighboring artwork from gameplay and story frames. Restored clearance above the jumping pose. Distinguished the game pause control from scene pause.
+
 # v0.7 — The seven seals
 
 - Added optional 32-second prologue, seven 6.5-second chapter cards and finale with transcripts, replay and reduced motion. Added original music, separate effects and mute.

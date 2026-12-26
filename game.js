@@ -23,14 +23,14 @@ const sprites={};
 const atlas=new Image()
 atlas.onload=()=>{
  redraw=true
- const frames=[['idle',164,365],['run',142,206],['jump',143,160],['fly',282,252],['power',210,270],['meditate',184,192]]
+ const frames=[['idle',164,365],['run',142,206],['jump',143,173],['fly',282,252],['power',210,266],['meditate',184,192]]
  frames.forEach(([key,w,h],i)=>{
   const tile=document.createElement('canvas');tile.width=w;tile.height=h
   tile.getContext('2d').drawImage(atlas,i%3*300,Math.floor(i/3)*400,w,h,0,0,w,h)
   sprites[key]=tile
  })
 }
-atlas.src='assets/poses.webp'
+atlas.src='assets/poses.webp?v=071'
 const sound=mixer($,show,close)
 function playScene(id,exit){
  sound.cue('travel')

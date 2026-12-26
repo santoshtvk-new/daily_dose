@@ -1,5 +1,5 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.7 · The seven-world campaign
+Version 0.7.1 · The seven-world campaign
 
 ## Development roadmap
 See [TODO.md](TODO.md) for milestone status and outstanding device validation.
