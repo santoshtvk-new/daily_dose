@@ -1,3 +1,13 @@
+# v1.0 RC · MVP 5 and Sky River
+
+- Added opt-in offline caching for dedicated static paths, release checks, deterministic packages, a local FPS display and hosting guidance.
+- Added four airborne passenger rescues, a Lifeline medal, parry streak healing, and telegraphed guardian strikes. Sky River follows the selected profile.
+
+# v0.9 features · MVP 4
+
+- Added three slots, bounded backups, recovery snapshots, mastery collections, running cape colors and replayable medals.
+- Added larger text, slower timing, readable objectives and partial Hindi and Telugu UI. See RELEASE.md for acceptance gaps.
+
 # v0.8.3 — Advanced Adventures
 
 - Integrated Sky River into the World map and mobile Adventure menu. The guardian card shows seven chapter marks, Hard difficulty and the Monsoon cape reward.

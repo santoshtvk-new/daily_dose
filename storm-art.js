@@ -149,6 +149,22 @@ export function renderer(canvas){
  const y=r.height(r.i)
  light(r.end,y-45,86,'#ffcc55');wheel(r.end,y-52,44,t,gold);label('ENTER',r.end,y-111)
  }
+ if(r.strike!==null){
+ const x=r.strike,remaining=(r.storm?2.8:4.1)-r.beam
+ box(x-48,0,96,338,remaining<.24?'#ff995aab':'#fd5a3740')
+ for(const d of [-1,1])path([x+48*d,60,x+48*d,338],fire,3)
+ path([x-18,183,x,201,x+18,183],white,5)
+ box(x-69,129,138,25,ink);label('MOVE / ANCHOR',x,146,gold)
+ }
+ const passenger=r.survivor
+ if(passenger){
+ const {x,y}=passenger
+ light(x,y,51,'#ffbd5c88')
+ path([x-18,y-13,x,y-41,x+18,y-13],gold,2)
+ ring(x,y,21,gold,2);circle(x,y-6,7,'#ffd9aa')
+ path([x-10,y+12,x-6,y+2,x+6,y+2,x+10,y+12],ice)
+ box(x-45,y-61,90,21,ink);label(passenger.name+' · Reach',x,y-46,gold,12)
+ }
  for(const b of r.shots){
  const col=b.returned?ice:fire
  light(b.x,b.y,34,col);path([b.x,b.y,b.x-Math.sign(b.v)*48,b.y-2,b.x,b.y+6],col);circle(b.x,b.y,9,col);circle(b.x,b.y,5,white)

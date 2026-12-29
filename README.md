@@ -1,5 +1,11 @@
 # DHRUV — The VedicHero: Guardians of Ancient Wisdom
-Version 0.8.3 · Advanced Adventures
+Version 1.0 RC · Guardian Hall
+
+Choose **Profiles** on the opening screen for three local slots, backups and offline play. **Reading & pace** offers larger text, slower movement and experimental Telugu and Hindi menus and chapter guides. Story and lab text remain in English. Open **Rewards** to see badges, field notes, powers and treasures. Use **Choose a cape** to change the running trail.
+
+In Sky River, jump beside each passenger with Reach selected and tap Use while airborne. Save all four and finish for Lifeline. Deflect three shots in a row for a heart. Move clear of the vertical beam or use Anchor on solid ground.
+
+See [release notes and the device checklist](RELEASE.md) for build, migration and offline limitations.
 
 ## Advanced Adventures · Sky River
 Complete all seven chapters and select Sky River on the World map or mobile Adventure menu. The card shows chapter progress, difficulty and the Monsoon cape. Finish Sky River to unlock Storm replay. The hosted build requires campaign completion. Preview checkpoints, special adventure checkpoints and campaign saves are separate. Restart replaces only the active special checkpoint.

@@ -48,3 +48,21 @@ for(const storm of [false,true])for(const dt of [1/120,1/40]){
 }
 assert.equal(required.size,8)
 assert.equal(before,JSON.stringify(campaign))
+
+let mask=0
+for(let i=0;i<4;i++){
+ const a=new Run(i)
+ a.rescues=mask
+ const passenger=a.survivor
+ a.x=passenger.x;a.y=passenger.y+42;a.floor=-1
+ a.use();assert.equal(a.rescues,mask)
+ a.power=3;a.use();mask=a.rescues
+ assert.equal(a.survivor,null)
+ assert.equal(a.hp,5)
+}
+assert.equal(mask,15)
+for(const power of [1,4]){
+ const r=new Run(5)
+ r.power=power;r.beam=4.099;r.strike=r.x;r.tick(.01,0,false)
+ assert.equal(r.hp,power===4?4:3)
+}

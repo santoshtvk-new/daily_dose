@@ -1,3 +1,9 @@
+import {vault} from './vault.js'
+import {profiles} from './profile-menu.js'
+import {tr,prefs,applyReading,chapterGuide} from './languages.js'
+import {hall,reading,colors,mastery} from './hall.js'
+const v=vault()
+let fps=0,frames=0,sample=0
 import {skyCard} from './sky-access.js?v=083'
 import {phoneQuery,viewport,follow} from './viewport.js'
 import {crossing} from './crossing.js'
@@ -14,7 +20,7 @@ let wheel=null
 import {setup} from './input.js';
 import {chakras,powers,worlds,treasures,journal,questList} from './content.js';
 import {chapters,romans,requirements} from './chapters.js';
-import {load,persist,freshCampaign,normalize,canEnter,unlocked,earned,totalKindness,complete} from './save.js';
+import {canEnter,unlocked,earned,totalKindness,complete} from './save.js';
 import {SPRING,collectGear,pushWheel,wheelReady,springObjective} from './spring.js';
 import {gatePosition,fieldReady,fieldObjective,guideLens,LENS} from './advanced.js';
 import {lateGates,lateActions,lateReady,lateMentors,lateInventory,passages,passageMove} from './finale.js';
@@ -24,7 +30,7 @@ const $=id=>document.getElementById(id),canvas=$('world'),ctx=canvas.getContext(
 let labelScale=1,W=1200,view=viewport(1200,H,false),lift=0
 const compact=window.matchMedia?.(phoneQuery)
 const targetCamera=()=>follow(view,LENGTH,p.x)
-let campaign=load(localStorage),stage=campaign.current,ch=chapters[stage],s=campaign.chapters[stage],LENGTH=ch.length,platforms=ch.platforms,gems=ch.gems,npcs=ch.npcs;
+let campaign=v.read(),stage=campaign.current,ch=chapters[stage],s=campaign.chapters[stage],LENGTH=ch.length,platforms=ch.platforms,gems=ch.gems,npcs=ch.npcs;
 function makePlayer(){return {x:s.x,y:GROUND,vy:0,face:1,ground:true,small:stage===0&&s.x>990&&s.x<1245,glide:false,big:false,anchor:false,focus:false,beam:0,pulse:0}}
 let wheelMoving=false,p=makePlayer(),camera=0,keys=new Set(),pressed=new Set(),modal=false,started=false,frame=0,t=0,near=null,lastSave=0,notice='',noticeUntil=0;
 function switchStage(id){combo=0;sparks=[];grace=buffer=0;if(!canEnter(campaign,id))return;save();campaign.current=id;stage=id;ch=chapters[id];s=campaign.chapters[id];LENGTH=ch.length;platforms=ch.platforms;gems=ch.gems;npcs=ch.npcs;p=makePlayer();if(!unlocked(campaign).includes(s.selected))s.selected=unlocked(campaign)[0]??0;camera=targetCamera();near=null;noticeUntil=0;started=true;save();updateHUD();motion.reset();if(auto&&!reduced())playScene(stage,intro);else intro()}
@@ -65,9 +71,19 @@ function stories(){
  choices('clips',[['Opening',()=>playScene(-1,stories)],...chapters.map((c,i)=>[romans[i]+' · '+c.title,()=>playScene(i,stories)]).filter((_,i)=>canEnter(campaign,i)),...(campaign.chapters[6].completed?[['Finale',()=>playScene(7,stories)]]:[])])
 }
 $('stories').onclick=stories;$('audioBtn').onclick=sound.menu
-function save(){s.x=Math.round(p.x);try{persist(localStorage,campaign);$('saveStatus').textContent='◉ Saved locally'}catch{$('saveStatus').textContent='Save unavailable'}}
+let earnedBadges=mastery(campaign).badges.map(b=>b[2])
+function save(){
+ const badges=mastery(campaign).badges
+ const newBadge=badges.find((b,i)=>b[2]&&!earnedBadges[i])
+ earnedBadges=badges.map(b=>b[2])
+ if(newBadge){
+  $('rewardsBtn').textContent='✦ '+tr('Rewards')
+  $('rewardsBtn').title=newBadge[0]
+  if(!modal)toast('✦ '+newBadge[0]+' · '+tr('Earned'))
+ }
+ s.x=Math.round(p.x);try{v.write(campaign);$('saveStatus').textContent='◉ '+tr('Slot')+' '+v.id+' · Saved';return true}catch{$('saveStatus').textContent='Save unavailable · Back up';return false}}
 function updateHUD(){document.body?.style?.setProperty('--seal',chakras[stage][3]);
- $('trailBtn').textContent=(s.done.field?'✓ ':'✧ ')+'Trail'
+ $('trailBtn').textContent=(s.done.field?'✓ ':'✧ ')+tr('Trail')
  const equipped=unlocked(campaign).includes(s.selected)?powers[s.selected][0]:'Siddhis'
  if($('pocketPower').textContent!==equipped)$('pocketPower').textContent=equipped
  $('pocketPower').classList.toggle?.('active',p.small||p.glide||p.big||p.anchor)
@@ -75,15 +91,17 @@ function updateHUD(){document.body?.style?.setProperty('--seal',chakras[stage][3
  $('distance').style.width=(100*p.x/LENGTH)+'%'
  $('distance').style.background=chakras[stage][3]
  
- $('chapterName').textContent='CHAPTER '+romans[stage]+' · '+chakras[stage][0].toUpperCase();$('chapterTitle').textContent=ch.title;$('questTitle').textContent=ch.goal;$('questSummary').textContent=ch.summary;
+ $('chapterName').textContent='CHAPTER '+romans[stage]+' · '+chakras[stage][0].toUpperCase();$('chapterTitle').textContent=ch.title;$('questTitle').textContent=ch.goal;$('questSummary').textContent=chapterGuide(stage)||ch.summary;
  $('energyBar').style.width=s.energy+'%';$('energyText').textContent=Math.round(s.energy)+'%';$('shards').textContent=s.shards.length;$('shardMax').textContent=ch.gems.length;$('kindness').textContent=totalKindness(campaign);$('treasureCount').textContent=earned(campaign).length;
  $('quests').innerHTML=ch.quests.map(([k,label])=>'<div class="quest '+(s.done[k]?'done':'')+'"><span class="dot">'+(s.done[k]?'✓':'')+'</span>'+label+'</div>').join('');$('chakras').innerHTML=chakras.map(([n,,sound,color],i)=>'<div title="'+n+' · '+sound+'" class="chakra '+(campaign.chapters[i]?.completed?'active restored':i===stage&&s.done[ch.mentor]?'active':'')+'" style="color:'+color+'">'+(campaign.chapters[i]?.completed?'✓':i+1)+'</div>').join('');
- $('springItems').hidden=stage!==0;if(stage===0){$('gearState').textContent=s.done.shrink?'Collected':'Hidden';$('gateState').textContent=s.done.lab?'Open':'Locked';$('wheelState').textContent=s.done.transport?'Installed':s.done.lab&&s.done.shrink?Math.round((s.wheelX-SPRING.wheel.start)/(SPRING.wheel.mount-SPRING.wheel.start)*100)+'% delivered':'Waiting';$('objective').textContent=springObjective(s);$('wheelProgress').style.width=Math.round((s.wheelX-SPRING.wheel.start)/(SPRING.wheel.mount-SPRING.wheel.start)*100)+'%';}$('advancedItems').hidden=stage<2;if(stage>=2){$('fieldObjective').textContent=fieldObjective(ch,s);$('fieldItems').innerHTML=(stage===2?[['◉','Lens',s.done.mount?'Installed':s.done.lens?'Delivery '+Math.round(((s.lensX||LENS.start)-LENS.start)/(LENS.mount-LENS.start)*100)+'%':'At tower'],['⚖','Wind crank',s.done.anchor?'Stable':'Unstable'],['☀','Mirror',s.done.light?'Aligned':'Unaligned'],['⚡','Battery',s.done.battery?'Charged':'Needs energy']]:stage===3?[['≈','Stream',s.done.spring?'Flowing':'Dry'],['♧','Canopy',s.done.canopy?'Watered':'Dry'],['🌼','Habitat',s.done.habitat?'Balanced':'Pending'],['≈','Meadow',s.done.meadow?'Flowing':'Dry']]:lateInventory[stage].map(([icon,n,k])=>[icon,n,s.done[k]?'Ready':'Pending'])).map(([icon,name,state])=>'<div class="item-row"><span class="item-icon">'+icon+'</span><div><b>'+name+'</b><small>'+state+'</small></div></div>').join('')}const power=powers[s.selected]??powers[0];$('powerName').textContent=power[0]+' · '+(p.glide||p.small||p.big||p.anchor?'Active':power[1]);$('powerDesc').textContent=unlocked(campaign).includes(s.selected)?power[2]:'Meet the mentor to unlock a Siddhi.';$('nextBtn').hidden=!s.completed||stage>=chapters.length-1;
+ $('springItems').hidden=stage!==0;if(stage===0){$('gearState').textContent=s.done.shrink?'Collected':'Hidden';$('gateState').textContent=s.done.lab?'Open':'Locked';$('wheelState').textContent=s.done.transport?'Installed':s.done.lab&&s.done.shrink?Math.round((s.wheelX-SPRING.wheel.start)/(SPRING.wheel.mount-SPRING.wheel.start)*100)+'% delivered':'Waiting';$('objective').textContent=springObjective(s);$('wheelProgress').style.width=Math.round((s.wheelX-SPRING.wheel.start)/(SPRING.wheel.mount-SPRING.wheel.start)*100)+'%';}$('advancedItems').hidden=stage<2;if(stage>=2){$('fieldObjective').textContent=fieldObjective(ch,s);$('fieldItems').innerHTML=(stage===2?[['◉','Lens',s.done.mount?'Installed':s.done.lens?'Delivery '+Math.round(((s.lensX||LENS.start)-LENS.start)/(LENS.mount-LENS.start)*100)+'%':'At tower'],['⚖','Wind crank',s.done.anchor?'Stable':'Unstable'],['☀','Mirror',s.done.light?'Aligned':'Unaligned'],['⚡','Battery',s.done.battery?'Charged':'Needs energy']]:stage===3?[['≈','Stream',s.done.spring?'Flowing':'Dry'],['♧','Canopy',s.done.canopy?'Watered':'Dry'],['🌼','Habitat',s.done.habitat?'Balanced':'Pending'],['≈','Meadow',s.done.meadow?'Flowing':'Dry']]:lateInventory[stage].map(([icon,n,k])=>[icon,n,s.done[k]?'Ready':'Pending'])).map(([icon,name,state])=>'<div class="item-row"><span class="item-icon">'+icon+'</span><div><b>'+name+'</b><small>'+state+'</small></div></div>').join('')}const guidance=s.completed?'Go to the portal':!s.done[ch.mentor]?'Meet the mentor':ch.quests.slice(0,-1).some(([id])=>!s.done[id])?'Complete the mission':s.shards.length<ch.gems.length?'Collect the shards':'Restore the world'
+ $('readable').textContent=tr(guidance)+' · '+(ch.quests.find(([id])=>!s.done[id])?.[1]||ch.title)
+ const power=powers[s.selected]??powers[0];$('powerName').textContent=power[0]+' · '+(p.glide||p.small||p.big||p.anchor?'Active':power[1]);$('powerDesc').textContent=unlocked(campaign).includes(s.selected)?power[2]:'Meet the mentor to unlock a Siddhi.';$('nextBtn').hidden=!s.completed||stage>=chapters.length-1;
 }
 function toast(msg){notice=msg;noticeUntil=performance.now()+3500}
-function show(title,tag,html,buttons=[['Continue',close]]){trial=null;wheel=null;redraw=true;film=null;modal=true;input.clear();$('overlay').classList.add('open');$('overlay').innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="'+title+'"><span class="tag">'+tag+'</span><h2>'+title+'</h2>'+html+'<div class="actions" id="actions"></div></div>';for(const [label,fn] of buttons){const b=document.createElement('button');b.textContent=label;b.className=$('actions').children.length?'':'primary';b.onclick=fn;$('actions').append(b)}$('actions').querySelector('button')?.focus({preventScroll:true})}
+function show(title,tag,html,buttons=[['Continue',close]]){trial=null;wheel=null;redraw=true;film=null;modal=true;input.clear();$('overlay').classList.add('open');$('overlay').innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="'+title+'"><span class="tag">'+tag+'</span><h2>'+title+'</h2>'+html+'<div class="actions" id="actions"></div></div>';for(const [label,fn] of buttons){const b=document.createElement('button');b.textContent=tr(label);b.className=$('actions').children.length?'':'primary';b.onclick=fn;$('actions').append(b)}$('actions').querySelector('button')?.focus({preventScroll:true})}
 function close(){trial=null;if(film){const current=film;film=null;current.finish();return}wheel=null;input.clear();started=true;modal=false;$('overlay').classList.remove('open');canvas.focus?.();updateHUD();save()}
-function intro(){show(ch.title,'CHAPTER '+romans[stage]+' · ADVENTURE','<div class="intro"><div><p>'+ch.story+'</p><p>Dhruv remembers: power is for helping others.</p><p><b>Find the optional ✧ Field Lab on your Trail. Explore, jump, talk and collect '+ch.gems.length+' knowledge shards.</b> '+(stage===0?'First meet Acharya Dev. Shrink to retrieve the lost brass gear, solve the gate, then use Laghima to float the wheel to its mount. Your progress is saved automatically.':'Meet the mentor to learn the mission and available powers.')+'</p></div><img src="'+art('teaching.webp')+'" alt="Dhruv explaining the adventure"></div>',[[s.done[ch.mentor]?'Resume adventure':'Begin adventure',()=>{started=true;close()}],[stage===0?'Watch opening':'Watch preview',()=>playScene(stage===0?-1:stage,intro)],...(s.completed&&stage<chapters.length-1?[['Travel to Chapter '+romans[stage+1],()=>switchStage(stage+1)]]:[])])}
+function intro(){show(ch.title,'CHAPTER '+romans[stage]+' · ADVENTURE','<div class="intro"><div>'+(chapterGuide(stage)?'<p class="guide">'+chapterGuide(stage)+'</p>':'')+'<p>'+ch.story+'</p><p>Dhruv remembers: power is for helping others.</p><p><b>Find the optional ✧ Field Lab on your Trail. Explore, jump, talk and collect '+ch.gems.length+' knowledge shards.</b> '+(stage===0?'First meet Acharya Dev. Shrink to retrieve the lost brass gear, solve the gate, then use Laghima to float the wheel to its mount. Your progress is saved automatically.':'Meet the mentor to learn the mission and available powers.')+'</p></div><img src="'+art('teaching.webp')+'" alt="Dhruv explaining the adventure"></div>',[[s.done[ch.mentor]?'Resume adventure':'Begin adventure',()=>{started=true;close()}],['Profiles',manager.open],['Reading & pace',readMenu],[stage===0?'Watch opening':'Watch preview',()=>playScene(stage===0?-1:stage,intro)],...(s.completed&&stage<chapters.length-1?[['Travel to Chapter '+romans[stage+1],()=>switchStage(stage+1)]]:[])])}
 function done(id){sound.cue("task");s.done[id]=true;if(stage>=2){s.checkpoint=Math.max(s.checkpoint||100,Math.round(p.x));}updateHUD();save()}
 const mode=()=>campaign.guardian?'Guardian':'Explorer'
 function fieldReadyHere(){
@@ -173,6 +191,7 @@ function powerMenu(){
 }
 function stormCard(id){
  $(id).append(skyCard(campaign,()=>{
+  if(!save())return toast('Save unavailable. Back up in Profiles.')
   const url=new URL(location.href)
   url.searchParams.set('storm','play')
   location.assign(url)
@@ -215,9 +234,16 @@ function interactLate(id){
 }
 function ethicalTask(title,question,good,bad,result,id){show(title,'ETHICAL MISSION','<p>'+question+'</p><div class="choices" id="ethical"></div>',[['Keep exploring',close]]);choices('ethical',[[good,()=>{s.kindness++;done(id);show('Compassion in action','SERVICE','<p>'+result+'</p>',[['Continue',close]])}],[bad,()=>show('Pause and reconsider','REFLECTION','<p>Consider how your choice could affect others. Try a safer, kinder approach.</p>',[['Try again',()=>ethicalTask(title,question,good,bad,result,id)],['Explore',close]])]])}
 function wisdom(){show('Wisdom journal','DISCOVERY & EVIDENCE','<p><b>Treasures:</b> '+treasures.map((v,i)=>(earned(campaign).includes(v)?'✓ ':'◇ ')+v).join(' · ')+'</p>'+journal.map(j=>'<article><span class="tag">'+j.type+'</span><h3>'+j.title+'</h3><p>'+j.body+'</p>'+(j.url?'<a href="'+j.url+'" target="_blank" rel="noopener noreferrer">'+j.source+'</a>':'')+'</article>').join('')+'<article><h3>Character reference</h3><p>Original Dhruv model sheets supply the in-game idle, running, jumping, flying and focus poses.</p><a href="'+art('model1.png')+'" target="_blank">Model sheet 1</a> · <a href="'+art('model2.png')+'" target="_blank">Sheet 2</a> · <a href="'+art('model3.png')+'" target="_blank">Sheet 3</a></article>',[['Back to adventure',close]])}
-$('mapBtn').onclick=worldMap;$('journalBtn').onclick=wisdom;$('powerBtn').onclick=powerMenu;$('nextBtn').onclick=()=>switchStage(stage+1);$('planBtn').onclick=()=>window.open(resource('design.html'),'_blank');$('pauseBtn').onclick=()=>show('Adventure paused','CHECKPOINT','<p>All chapter progress is saved on this browser. You can revisit finished worlds from the world map.</p>',[['Resume',close],['Field trail',fieldGuide],['Story theatre',stories],['Sound',sound.menu],['Save backup',backupSave],['Restore backup',restoreSave],['Return to checkpoint',()=>{p=makePlayer();p.x=s.checkpoint||100;clearPowers();camera=targetCamera();close()}],['Return to chapter start',()=>{p=makePlayer();p.x=100;clearPowers();camera=0;close()}],['Reset all progress',()=>show('Start fresh?','RESET','<p>This removes all saved chapters and rewards on this device.</p>',[['Reset',()=>{campaign=freshCampaign();stage=0;ch=chapters[0];s=campaign.chapters[0];LENGTH=ch.length;platforms=ch.platforms;gems=ch.gems;npcs=ch.npcs;p=makePlayer();camera=0;near=null;save();updateHUD();intro()}],['Cancel',close]])]]);
-function backupSave(){save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(campaign,null,2)],{type:'application/json'}));a.download='dhruv-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);close()}
-function restoreSave(){show('Restore a save backup','LOCAL STORAGE','<p>Choose a game backup JSON from this browser or another device. Restoring replaces the current campaign only after confirmation.</p><input id="backupFile" type="file" accept=".json,application/json"><p id="backupMessage" aria-live="polite"></p>',[['Load backup',async()=>{try{const file=$('backupFile').files[0];if(!file||file.size>1000000)throw new Error('Select a valid save JSON under 1 MB.');const raw=JSON.parse(await file.text());if(![1,2].includes(raw.version)||(raw.version===2&&!Array.isArray(raw.chapters))||(raw.version===1&&!raw.done))throw new Error('This is not a recognized Dhruv save.');const next=normalize(raw);show('Replace current progress?','CONFIRM RESTORE','<p>The selected backup has '+earned(next).length+' earned treasures. Your current local progress will be replaced.</p>',[['Restore',()=>{campaign=next;stage=campaign.current;ch=chapters[stage];s=campaign.chapters[stage];LENGTH=ch.length;platforms=ch.platforms;gems=ch.gems;npcs=ch.npcs;p=makePlayer();camera=targetCamera();near=null;noticeUntil=0;save();updateHUD();intro()}],['Cancel',close]])}catch(e){$('backupMessage').textContent=e.message||'Could not read backup.'}}],['Cancel',close]])}
+$('mapBtn').onclick=worldMap;$('journalBtn').onclick=wisdom;$('powerBtn').onclick=powerMenu;$('nextBtn').onclick=()=>switchStage(stage+1);$('planBtn').onclick=()=>window.open(resource('design.html'),'_blank');
+const manager=profiles({v,show,close,save,$,get:()=>campaign,stats:()=> 'v1.0 RC · '+(fps?fps+' FPS':'Measuring FPS')+' · '+(globalThis.navigator?.onLine===false?'Offline':'Local saves')+' · '+(globalThis.navigator?.serviceWorker?.controller?'Offline worker active':'Network may be required')})
+function rewards(){$('rewardsBtn').textContent=tr('Rewards');hall({campaign,show,close,save,sound,stories})}
+function readMenu(){reading(show,close,updateHUD)}
+$('rewardsBtn').onclick=rewards
+$('pauseBtn').onclick=()=>show(tr('Adventure paused'),tr('Slot')+' '+v.id,'<p>Chapter and Sky River progress stays in this browser. Download backups from Profiles.</p>',[
+ ['Resume',close],['Rewards',rewards],['Profiles',manager.open],['Reading & pace',readMenu],['Field trail',fieldGuide],['Story theatre',stories],['Sound',sound.menu],['Save backup',manager.backup],['Restore backup',manager.restore],
+ ['Return to checkpoint',()=>{p=makePlayer();p.x=s.checkpoint||100;clearPowers();camera=targetCamera();close()}],
+ ['Return to chapter start',()=>{p=makePlayer();p.x=100;clearPowers();camera=0;close()}]])
+
 function clearPowers(){p.small=false;p.glide=false;p.big=false;p.anchor=false}
 function usePower(){
  if(!unlocked(campaign).includes(s.selected)){toast('Meet the mentor to unlock your powers.');return}
@@ -253,7 +279,7 @@ $('full').hidden=!document.fullscreenEnabled
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Fullscreen unavailable')}}
 document.addEventListener?.('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'})
 function mobileMenu(){
- const items=['trailBtn','mapBtn','journalBtn','stories','audioBtn','settings','full','planBtn','pauseBtn']
+ const items=['rewardsBtn','trailBtn','mapBtn','journalBtn','stories','audioBtn','settings','full','planBtn','pauseBtn']
  show('Adventure menu',ch.title,'<div class="pocketGrid" id="pocketGrid"></div><small>'+$('area').textContent+' · '+$('saveStatus').textContent+'</small>',[['Resume',close],['Quests',questSheet]])
  choices('pocketGrid',items.filter(id=>!$(id).hidden).map(id=>[id==='pauseBtn'?'Pause & saves':$(id).textContent,()=>{
   if(id==='full'||id==='planBtn')close()
@@ -436,7 +462,7 @@ npcs.forEach(stage===0?drawNPC:drawNewNPC);drawStation();if(stage===0&&!s.done.t
 const px=p.x-camera,py=p.y;ellipse(px,py+3,p.small?14:30,6,'#14233366');const moving=keys.has('ArrowLeft')||keys.has('ArrowRight')||keys.has('a')||keys.has('d');const pose=visual.pose;const sprite=sprites[pose]||sprites.idle;let h=p.small?34:p.big?210:p.anchor?135:(pose==='fly'?94:pose==='meditate'?90:125),w=sprite?h*sprite.width/sprite.height:60;if(p.small||p.glide||p.big||p.anchor){let g=ctx.createRadialGradient(px,py-h/2,0,px,py-h/2,h);g.addColorStop(0,'#fcd45c55');g.addColorStop(1,'#fcd45c00');rect(px-h,py-1.5*h,2*h,2*h,g)}ctx.save();if(visual.cast){ctx.strokeStyle=chakras[stage][3];ctx.lineWidth=3;ctx.globalAlpha=visual.cast*2;ctx.beginPath();ctx.arc(px,py-h*.48,16+(.48-visual.cast)*155,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
 ctx.translate(px,py);if(!reduced()&&moving&&!p.small&&p.ground&&pose==='run'){
  const wave=Math.sin(t*14)*5
- poly([[-12*p.face,-h*.82],[-42*p.face,-h*.74+wave],[-72*p.face,-h*.5-wave],[-52*p.face,-h*.5-wave],[-18*p.face,-h*.64]],'#e99429')
+ poly([[-12*p.face,-h*.82],[-42*p.face,-h*.74+wave],[-72*p.face,-h*.5-wave],[-52*p.face,-h*.5-wave],[-18*p.face,-h*.64]],colors[campaign.cape]||colors.gold)
  line(-42*p.face,-h*.74+wave,-72*p.face,-h*.5-wave,'#ffdc80',2)
 }
 ctx.scale(p.face,visual.squash*(moving&&p.ground&&!reduced()?1+.022*Math.sin(t*15):1));if(sprite){ctx.shadowColor="#09182c90";ctx.shadowBlur=5;ctx.shadowOffsetY=2;ctx.drawImage(sprite,-w/2,-h,w,h);}else{rect(-17,-h,34,h,'#1455a0');ellipse(0,-h,14,14,'#f1b77d');label('ॐ',0,-h/2,'#ffd363',23)}ctx.restore();if(p.focus){for(let i=0;i<3;i++){ctx.strokeStyle='rgba(255,216,130,'+(.32-i*.07)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(px,py-45,50+i*18,60+i*14,0,0,Math.PI*2);ctx.stroke()}}
@@ -445,7 +471,8 @@ if(stage===2&&s.done.lens&&!s.done.mount){const lx=(s.lensX||LENS.start)-camera,
 let last=performance.now()
 document.addEventListener?.('visibilitychange',()=>{last=performance.now()})
 function loop(now){
- const elapsed=Math.max(0,now-last),dt=Math.min(2,elapsed/16.667)
+ const elapsed=Math.max(0,now-last),dt=Math.min(2,elapsed/16.667)*(prefs.slow?.7:1)
+ if(!modal){frames++;sample+=elapsed;if(sample>=1000){fps=Math.round(1000*frames/sample);frames=sample=0}}
  last=now
  const playing=film,activeTrial=trial
  input.poll()
@@ -459,4 +486,6 @@ function loop(now){
  }
  requestAnimationFrame(loop)
 }
-updateHUD();camera=targetCamera();intro();requestAnimationFrame(loop);
+applyReading();updateHUD();camera=targetCamera();intro()
+if(v.unreadable||v.recovered)manager.open()
+requestAnimationFrame(loop);

@@ -20,7 +20,7 @@ const tasks=[
 ]
 export function checkpoint(raw){
  try{const a=JSON.parse(raw)
- if(a.v===1&&Number.isInteger(a.stage)&&a.stage>=0&&a.stage<=7)return {stage:a.stage,won:a.won===true,storm:a.storm===true}
+ if(a.v===1&&Number.isInteger(a.stage)&&a.stage>=0&&a.stage<=7)return {stage:a.stage,won:a.won===true,storm:a.storm===true,emblem:a.emblem===true,rescues:Number.isInteger(a.rescues)?a.rescues&15:0}
  }catch{}
  return {stage:0,won:false,storm:false}
 }
@@ -39,7 +39,17 @@ export class Run{
  this.x=90;this.y=330;this.vy=0;this.face=1;this.floor=0;this.safe=0;this.cool=0;this.notice=0;this.attack=0;this.target=null;this.tank=32;this.stable=0;this.flash=0
  this.decks=stage>=4?[[0,960,338]]:[[0,310,330],[398,226,292],[stage===0?866:714,244,316],[stage===0?1194:1048,230,267],[1370,240,305]]
  this.nodes=stage>=4?[[480],[250,693],[185,480,758]][stage-4]:[208,510,this.decks[2][0]+122,1160]
+ this.rescues=0;this.beam=0;this.strike=null;this.chain=0
  this.grace=0;this.buffer=0;this.hits=0;this.shots=[];this.parry=0;this.wait=stage===0?3:1
+ }
+ get survivor(){
+ if(this.stage>3||this.rescues&(1<<this.stage))return null
+ const j=[1,2,1,3][this.stage]
+ return {x:this.decks[j][0]+[45,180,167,55][this.stage],y:this.height(j)-118,name:['Nila','Ravi','Tara','Mira'][this.stage]}
+ }
+ get canRescue(){
+ const a=this.survivor
+ return !!a&&this.floor===-1&&Math.hypot(this.x-a.x,this.y-42-a.y)<68
  }
  get task(){return tasks[this.stage][this.i]}
  get node(){return this.task?this.nodes[this.i]:undefined}
@@ -55,6 +65,10 @@ export class Run{
  }
  use(){
  if(this.won||this.puzzle||this.dead)return
+ if(this.canRescue&&this.power===3){
+  this.say(this.survivor.name+' is safe! +1 heart')
+  this.rescues|=1<<this.stage;this.hp=Math.min(5,this.hp+1);this.flash=.65;return
+ }
  if(!this.near||!this.task||this.diving){this.parry=.38;return}
  const k=this.task[0]
  if(k===-5){this.tank=Math.max(0,this.tank-17);return}
@@ -66,7 +80,7 @@ export class Run{
  }
  hurt(fall=false){
  if(!fall&&this.cool>0)return
- this.hp--;this.cool=1.5;this.dead=this.hp<=0
+ this.chain=0;this.hp--;this.cool=1.5;this.dead=this.hp<=0
  if(fall){this.floor=this.safe;this.x=this.decks[this.floor][0]+65;this.y=this.height(this.floor);this.vy=0;this.buffer=0}
  }
  tick(dt,dir,jump){
@@ -105,6 +119,19 @@ export class Run{
  if(this.tank>=100){this.hurt();this.tank=40}
  if(this.stable>=4)this.complete()
  }
+ // The eclipse telegraphs a vertical strike. Cloudburst alternates safe lanes.
+ if(this.stage>=5&&!this.clear){
+  this.beam+=dt
+  const period=this.storm?2.8:4.1
+  if(this.beam>period-1.15&&this.strike===null)this.strike=this.x
+  if(this.beam>=period){
+   if(Math.abs(this.x-this.strike)<48){
+    if(this.power===4&&this.floor===0)this.say('Garima held the line!')
+    else this.hurt()
+   }
+   this.beam=0;this.strike=null
+  }
+ }
  if(this.diving){
  this.attack+=dt
  const cycle=this.storm?2.5:3.3
@@ -127,7 +154,9 @@ export class Run{
  this.shots=this.shots.filter(b=>{
  b.x+=dt*b.v;b.life-=dt
  if(Math.abs(this.x-b.x)<(this.parry?68:27)&&b.y<this.y+7&&b.y>this.y-74){
- if(this.parry&&!b.returned){b.v*=-1.6;b.returned=true;this.flash=.25;this.say('Deflected!');b.x+=Math.sign(b.v)*68}
+ if(this.parry&&!b.returned){b.v*=-1.6;b.returned=true;this.flash=.25;this.chain++
+ if(this.chain%3===0){this.hp=Math.min(5,this.hp+1);this.say('Three parries! +1 heart')}
+ else this.say('Deflected × '+this.chain);b.x+=Math.sign(b.v)*68}
  else if(!b.returned){this.hurt();return false}
  }
  return b.life>0

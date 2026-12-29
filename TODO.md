@@ -1,7 +1,7 @@
 # DHRUV — The VedicHero | Development roadmap & production TODO
 
 **Baseline:** v0.5, seven playable worlds, eight fictional Siddhis, nine Nidhis, original character art, interactive science labs, local saves, eight automated test suites.  
-**Status** v0.8 field missions released for testing. User sessions and physical device validation remain open.
+**Status** 1.0 release candidate. See RELEASE.md for remaining acceptance work.
 **Release strategy:** five independently playable increments from v0.6 to v1.0. Dates are intentionally not promised; estimate after each MVP's discovery and device tests.
 
 ## North star
@@ -118,11 +118,11 @@ Balance notes · Field missions are optional so existing saves never lose access
 ## MVP 4 — v0.9: Rewards, storage, accessibility and language
 
 ### M4-A: Progression and data model
-- [ ] REW-01 Design meaningful rewards: seven chakra seals, eight abilities, nine Nidhis remain canonical. Add mastery badges, journal discoveries and cosmetic unlocks that recognize service, exploration and puzzle reasoning; no paid or random loot.
-- [ ] REW-02 Separate campaign completion, optional mastery, collected shards, unique quest completion and achievements; idempotent reward events. Give clear collectible descriptions, unlocked/locked state and replayable celebration.
-- [ ] STORE-01 Define versioned save schema and migration fixtures. Keep v1/v2 and v0.5 compatibility; preserve existing earned rewards, checkpoints, cargo state, lab completion and selected powers.
+- [x] REW-01 Design meaningful rewards: seven chakra seals, eight abilities, nine Nidhis remain canonical. Add mastery badges, journal discoveries and cosmetic unlocks that recognize service, exploration and puzzle reasoning; no paid or random loot.
+- [x] REW-02 Separate campaign completion, optional mastery, collected shards, unique quest completion and achievements; idempotent reward events. Give clear collectible descriptions, unlocked/locked state and replayable celebration.
+- [x] STORE-01 Define versioned save schema and migration fixtures. Keep v1/v2 and v0.5 compatibility; preserve existing earned rewards, checkpoints, cargo state, lab completion and selected powers.
 - [ ] STORE-02 Introduce storage adapter: localStorage fallback, IndexedDB for larger structured state, atomic snapshots and last-known-good recovery; debounced writes, quota/error handling, save timestamps and restore confirmation.
-- [ ] STORE-03 Add explicit profile slots without collecting names or personal data, local backup/restore/reset, optional import/export with schema validation, bounded file size, no arbitrary HTML or execution.
+- [x] STORE-03 Add explicit profile slots without collecting names or personal data, local backup/restore/reset, optional import/export with schema validation, bounded file size, no arbitrary HTML or execution.
 - [ ] STORE-04 Plan offline cache/service worker with versioned assets and safe update flow; app remains playable after initial successful cache. Handle storage eviction honestly. No mandatory account or telemetry.
 
 ### M4-B: Accessibility and localization
@@ -130,7 +130,7 @@ Balance notes · Field missions are optional so existing saves never lose access
 - [ ] LOC-02 Ensure Devanagari/Telugu font coverage, wrapping, line breaking, responsive dialogs; keep fallback English when a key is missing.
 - [ ] A11Y-01 Test contrast, keyboard navigation, visible focus, touch target sizes, reduced motion, captions, color-independent information and adjustable text size.
 - [ ] A11Y-02 Provide non-audio equivalents for all puzzles, optional hints, slower timing and control reassignment. Canvas accessibility: adjacent readable state, objectives and actions.
-- [ ] PRIV-01 Default local-first and minimal data. No chat, advertising, tracking, social leaderboard or cross-device sync requiring children's personal information by default. Any optional cloud services need appropriate privacy/security review and user consent before launch.
+- [x] PRIV-01 Default local-first and minimal data. No chat, advertising, tracking, social leaderboard or cross-device sync requiring children's personal information by default. Any optional cloud services need appropriate privacy/security review and user consent before launch.
 
 ### M4-C: Acceptance
 - [ ] QA-11 Test every migration fixture, corrupted/partial saves, duplicate reward prevention, quota exhaustion, profile isolation, backup roundtrip, browser refresh and offline behavior.
@@ -141,17 +141,17 @@ Balance notes · Field missions are optional so existing saves never lose access
 
 ### M5-A: Architecture decision
 - [ ] ARCH-01 Retain HTML/CSS/JavaScript canvas renderer and client-side simulation. Separate input, physics, rendering, scene/timeline, content, lab, save and audio modules; avoid framework churn unless profiling or testability requires it.
-- [ ] ARCH-02 Assess static site/PWA vs Flask API using local-first requirements, hosting constraints, security, cost and maintenance. Decision record: static remains default unless cloud saves, parent/teacher-managed accounts or curated content justify backend.
+- [x] ARCH-02 Assess static site/PWA vs Flask API using local-first requirements, hosting constraints, security, cost and maintenance. Decision record: static remains default unless cloud saves, parent/teacher-managed accounts or curated content justify backend.
 - [ ] ARCH-03 If approved, create optional Flask adapter on vedichero_flask: Flask serves built static assets and a small versioned JSON API, not a server-rendered frame loop. Develop SQLite locally, evaluate PostgreSQL for concurrent production. Use migrations, validation, access control and backups. Keep offline/local save fallback and no account requirement for base game.
 - [ ] ARCH-04 Optional cloud sync: signed-in user-owned saves, version/revision conflict handling, explicit merge/replace choice, minimal personal data, secure sessions, HTTPS, CSRF protection where applicable, rate limiting and deletion/export controls. Do not deploy before privacy review.
-- [ ] ARCH-05 Decide hosting after measuring needs: static hosting is sufficient for current client-only game; Flask requires WSGI-capable hosting or VPS, server maintenance and database ops. Existing Pynfinity/Flask experience can be reused, but no migration needed merely to support gamepad or animation.
+- [x] ARCH-05 Decide hosting after measuring needs: static hosting is sufficient for current client-only game; Flask requires WSGI-capable hosting or VPS, server maintenance and database ops. Existing Pynfinity/Flask experience can be reused, but no migration needed merely to support gamepad or animation.
 
 ### M5-B: Production QA and packaging
 - [ ] PROD-01 Add CI for tests, static module checks, save fixtures, content link checks and release artifact validation; keep real-device manual QA checklist.
 - [ ] PROD-02 Verify all seven stages from clean state, old save state, touch, keyboard and supported gamepad; test slow connection, offline, resume, asset failures and performance.
 - [ ] PROD-03 Establish an asset budget and measure frame time; aim for 60 FPS on capable desktop and usable 30 FPS on representative mobile, with reduced-effects fallback. These are targets, not current guarantees.
 - [ ] PROD-04 Package release, source, screenshots, controls guide, design/storyboard, known issues, attribution, privacy and content guidance. All assets must be original/properly licensed; no hidden credentials.
-- [ ] PROD-05 Add optional local diagnostics and error recovery; no cloud analytics by default. If analytics ever approved, avoid identifying children and document consent/retention.
+- [x] PROD-05 Add optional local diagnostics and error recovery; no cloud analytics by default. If analytics ever approved, avoid identifying children and document consent/retention.
 
 ### M5-C: Launch gate
 - [ ] QA-13 Review content and sources for age suitability, cultural respect, accurate distinctions and readable translation.
@@ -202,5 +202,5 @@ Cutscene state: store seen/unseen and preferences separately from completion; pl
 
 ## Current priority
 
-Next validate M1-C and M2-C on physical phones and controllers. Review story art and motion before expanding the campaign.
+The RC adds local slots, recovery, optional cached static hosting, a repeatable package check and partial localization. Open items include full translation and review, real-device acceptance, offline restart, public release assets and tagging. Keep the Flask API and account sync optional. See RELEASE.md and TODO_SPECIAL_ADVENTURE.md.
 

@@ -246,3 +246,20 @@ button.skyCard:disabled{opacity:1;border-color:#546482}
 .skyCard:disabled b{color:#ccdaef}
 .skyCard:enabled:is(:hover,:focus-visible){border-color:#8affea;box-shadow:inset 0 0 22px #8affea22}
 @media(max-width:420px){button.skyCard{padding:8px;gap:6px;font-size:12px}.skyCard small{letter-spacing:.04em}}
+#readable{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #76ffe8;outline-offset:2px}
+.sealRow{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.medals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:7px}
+.medal{border:1px solid #657892;border-radius:12px;padding:10px;margin:4px 0;background:#10243b}
+.medal small{display:block;color:#d1e2f9;margin-top:4px}
+.medal.won{border-color:#e9b75f;background:linear-gradient(110deg,#234958,#1a2d46);color:#ffdb8b}
+.reveal .won{animation:riseBadge .6s ease-out both}
+@keyframes riseBadge{from{transform:translateY(12px);opacity:.1}to{transform:none;opacity:1}}
+.quiet .won{animation:none}
+@media(prefers-reduced-motion:reduce){.reveal .won{animation:none}}
+body.largePrint .modal :is(p,button,small,label,li),body.largePrint .objective,body.largePrint .hint{font-size:18px;line-height:1.45}
+.modal{overflow-wrap:anywhere}
+.modal button{min-height:44px}
+html:is(:lang(hi),:lang(te)) body{font-family:system-ui,"Noto Sans Devanagari","Noto Sans Telugu",sans-serif}
+.capeSwatch{margin:20px auto;background:linear-gradient(135deg,#fff4bd,var(--cape) 45%,#1d3048);width:130px;height:86px;clip-path:polygon(25% 0,72% 0,100% 100%,66% 82%,41% 98%,0 76%)}
+.guide{padding:.6em;border-left:3px solid #ffc55f;background:#13304a}
